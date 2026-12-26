@@ -1,0 +1,2836 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Phonics Fun! เรียนโฟนิกส์ 6 ระดับ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9F0;
+      --surface: #FFFFFF;
+      --border: #F0E6D8;
+      --ink: #2B2D42;
+      --muted: #6C757D;
+      --brand: #FF6B6B;
+      --brand-dark: #E04F4F;
+      --accent: #4D96FF;
+      --accent-dark: #2F75DB;
+      --success: #2EC4B6;
+      --success-dark: #1FA396;
+      --warning: #FFB703;
+      --warning-dark: #D99B00;
+      --danger: #FF595E;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 6px 18px rgba(43, 45, 66, 0.08);
+      --font-display: 'Fredoka', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255, 214, 107, 0.18) 0%, transparent 35%),
+        radial-gradient(circle at 90% 20%, rgba(77, 150, 255, 0.14) 0%, transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(46, 196, 182, 0.14) 0%, transparent 40%);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF6B6B, #FFB703);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 3px 0 #E04F4F;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .levels-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .levels-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .level-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .level-card:hover { transform: translateY(-2px); }
+    .level-card:active { transform: translateY(2px); }
+
+    .level-card.active {
+      border-color: var(--lvl-color, var(--brand));
+      border-bottom-color: var(--lvl-dark, var(--brand-dark));
+      background: var(--lvl-bg, #FFF0F0);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .level-badge {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--lvl-color, var(--brand));
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .level-emoji { font-size: 28px; line-height: 1.1; }
+    .level-name { font-size: 13px; font-weight: 700; line-height: 1.3; }
+
+    .sounds-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sound-pill {
+      min-width: 68px;
+      min-height: 52px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .sound-pill:active { transform: translateY(2px); }
+
+    .sound-pill.active {
+      background: var(--lvl-color, var(--accent));
+      border-color: var(--lvl-dark, var(--accent-dark));
+      color: #fff;
+    }
+
+    .sound-hero {
+      background: var(--surface);
+      border: 2px solid var(--lvl-color, var(--accent));
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .sound-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .sound-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sound-big-box {
+      min-width: 84px;
+      height: 84px;
+      padding: 0 12px;
+      border-radius: 20px;
+      background: var(--lvl-color, var(--accent));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 5px 0 var(--lvl-dark, var(--accent-dark));
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease;
+    }
+
+    .sound-big-box:active { transform: translateY(3px); }
+    .sound-info h2 { margin: 0 0 4px 0; font-size: 20px; font-weight: 800; }
+    .sound-info p { margin: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+    .sound-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .speed-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+    .speed-pills {
+      display: inline-flex;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .speed-btn {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .speed-btn:focus-visible { outline: 2px solid var(--warning); outline-offset: 2px; }
+    .speed-btn.active { background: var(--lvl-color, var(--accent)); color: #fff; }
+
+    .btn {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 18px;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: translateY(2px); }
+    .btn:focus-visible { outline: 3px solid var(--warning); outline-offset: 2px; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-dark); }
+    .btn-success { background: var(--success); color: #fff; box-shadow: 0 4px 0 var(--success-dark); }
+    .btn-warning { background: var(--warning); color: var(--ink); box-shadow: 0 4px 0 var(--warning-dark); }
+    .btn-danger { background: var(--danger); color: #fff; box-shadow: 0 4px 0 #D93B40; }
+    .btn-ghost { background: var(--bg); color: var(--ink); border: 2px solid var(--border); box-shadow: 0 3px 0 var(--border); }
+
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .words-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .word-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .word-card:hover { border-color: var(--lvl-color, var(--accent)); transform: translateY(-2px); }
+    .word-card:active { transform: translateY(2px); }
+
+    .word-card.speaking {
+      border-color: var(--warning);
+      background: #FFFDF0;
+      animation: pulse 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.03); }
+    }
+
+    .word-emoji { font-size: 48px; line-height: 1.1; }
+    .word-text { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: 0.5px; }
+
+    .word-highlight {
+      color: var(--lvl-color, var(--brand));
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .word-spell {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lvl-dark, var(--brand-dark));
+      background: var(--lvl-bg, #FFF0F0);
+      padding: 4px 10px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .word-ipa {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #F4F6F9;
+      padding: 3px 10px;
+      border-radius: 8px;
+      line-height: 1.35;
+    }
+
+    .word-meaning { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .speak-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #EAF2FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .test-setup-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .test-setup-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+
+    .select-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .quiz-stage { text-align: center; padding: 20px 12px; }
+
+    .quiz-progress {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .progress-dot {
+      width: 20px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background 0.2s ease;
+    }
+
+    .progress-dot.done-pass { background: var(--success); }
+    .progress-dot.done-miss { background: var(--danger); }
+    .progress-dot.current { background: var(--warning); }
+
+    .quiz-emoji { font-size: 72px; line-height: 1.1; margin-bottom: 8px; }
+    .quiz-word { font-family: var(--font-display); font-size: 40px; font-weight: 700; margin: 0 0 6px 0; }
+    .quiz-meaning { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 20px; }
+
+    .mic-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-size: 38px;
+      box-shadow: 0 6px 0 var(--brand-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 12px;
+      transition: transform 0.12s ease;
+    }
+
+    .mic-btn:active { transform: translateY(3px); }
+
+    .mic-btn.listening {
+      background: var(--success);
+      box-shadow: 0 6px 0 var(--success-dark);
+      animation: micPulse 0.9s infinite alternate;
+    }
+
+    @keyframes micPulse {
+      from { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.5); }
+      to { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(46, 196, 182, 0); }
+    }
+
+    .feedback-banner {
+      margin: 14px auto 0;
+      max-width: 460px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .feedback-pass { background: #E6FAF7; color: #12786D; border: 2px solid var(--success); }
+    .feedback-miss { background: #FFF0F1; color: #B8292E; border: 2px solid var(--danger); }
+    .feedback-info { background: #FFF8E1; color: #8A6100; border: 2px solid var(--warning); }
+
+    .fallback-controls {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .result-card { text-align: center; padding: 24px 16px; }
+    .result-stars { font-size: 48px; margin-bottom: 8px; }
+    .result-score { font-family: var(--font-display); font-size: 44px; font-weight: 700; margin: 4px 0; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .badge-pass { background: #E6FAF7; color: #12786D; border: 2px solid var(--success); }
+    .badge-fail { background: #FFF0F1; color: #B8292E; border: 2px solid var(--danger); }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .history-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .history-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .history-left { display: flex; align-items: center; gap: 12px; }
+
+    .history-sound {
+      min-width: 48px;
+      height: 48px;
+      padding: 0 8px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .history-title { font-weight: 800; font-size: 15px; }
+    .history-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .history-right { display: flex; align-items: center; gap: 10px; }
+    .history-score { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+    }
+
+    .empty-state .emoji { font-size: 48px; margin-bottom: 8px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 40;
+      padding: 6px 12px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn .nav-icon { font-size: 22px; line-height: 1; }
+    .nav-btn.active { background: #FFF0F0; color: var(--brand-dark); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🦊</div>
+        <div>
+          <h1 class="brand-title">Phonics Fun!</h1>
+          <p class="brand-sub">เรียนออกเสียงภาษาอังกฤษ 6 ระดับสำหรับเด็ก</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-learn" aria-label="บทเรียนโฟนิกส์">
+      <h2 class="section-title">🌈 เลือกระดับการเรียน (6 Levels)</h2>
+      <div id="levels-grid" class="levels-grid"></div>
+
+      <h2 class="section-title">🔤 เลือกเสียงโฟนิกส์</h2>
+      <div id="sounds-strip" class="sounds-strip"></div>
+
+      <div id="sound-hero" class="sound-hero"></div>
+
+      <h2 class="section-title">📖 ตัวอย่างคำศัพท์ (แตะเพื่อฟังเสียง)</h2>
+      <div id="words-grid" class="words-grid"></div>
+    </section>
+
+    <section id="view-test" class="hidden" aria-label="ทดสอบการออกเสียง">
+      <h2 class="section-title">🎤 ทดสอบการออกเสียง</h2>
+      <div class="card">
+        <div class="test-setup-row">
+          <div>
+            <label class="field-label" for="test-level-select">เลือกระดับ (Level)</label>
+            <select id="test-level-select" class="select-input"></select>
+          </div>
+          <div>
+            <label class="field-label" for="test-sound-select">เลือกเสียงที่ต้องการทดสอบ</label>
+            <select id="test-sound-select" class="select-input"></select>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <section id="view-history" class="hidden" aria-label="ประวัติการทดสอบ">
+      <div class="history-header">
+        <h2 class="section-title" style="margin:0;">🏆 ประวัติการทดสอบออกเสียง</h2>
+        <div id="clear-history-wrap"></div>
+      </div>
+      <div id="history-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="เมนูหลัก">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="learn" type="button">
+        <span class="nav-icon" aria-hidden="true">📚</span>
+        <span>เรียนโฟนิกส์</span>
+      </button>
+      <button class="nav-btn" data-tab="test" type="button">
+        <span class="nav-icon" aria-hidden="true">🎤</span>
+        <span>ทดสอบออกเสียง</span>
+      </button>
+      <button class="nav-btn" data-tab="history" type="button">
+        <span class="nav-icon" aria-hidden="true">🏆</span>
+        <span>ประวัติ</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const LEVELS = [
+      {
+        id: 1,
+        name: "พยัญชนะและเสียง A–Z",
+        emoji: "🐥",
+        color: "#FF6B6B",
+        dark: "#D94848",
+        bg: "#FFF0F0",
+        sounds: [
+          {
+            sound: "a", soundCue: "ah", phonetic: "/æ/ (แอะ)",
+            tip: "อ้าปากกว้าง ออกเสียง แอะ, apple",
+            words: [
+              { word: "apple", highlight: "a", emoji: "🍎", meaning: "แอปเปิ้ล" },
+              { word: "ant", highlight: "a", emoji: "🐜", meaning: "มด" },
+              { word: "alligator", highlight: "a", emoji: "🐊", meaning: "จระเข้" },
+              { word: "axe", highlight: "a", emoji: "🪓", meaning: "ขวาน" }
+            ]
+          },
+          {
+            sound: "b", soundCue: "buh", phonetic: "/b/ (บึ)",
+            tip: "เม้มริมฝีปากแล้วปล่อยเสียง บึ, ball",
+            words: [
+              { word: "ball", highlight: "b", emoji: "⚽", meaning: "ลูกบอล" },
+              { word: "bear", highlight: "b", emoji: "🐻", meaning: "หมี" },
+              { word: "bus", highlight: "b", emoji: "🚌", meaning: "รถบัส" },
+              { word: "banana", highlight: "b", emoji: "🍌", meaning: "กล้วย" }
+            ]
+          },
+          {
+            sound: "c", soundCue: "kuh", phonetic: "/k/ (คึ)",
+            tip: "ออกเสียงสั้นๆ ในลำคอ คึ, cat",
+            words: [
+              { word: "cat", highlight: "c", emoji: "🐱", meaning: "แมว" },
+              { word: "car", highlight: "c", emoji: "🚗", meaning: "รถยนต์" },
+              { word: "cake", highlight: "c", emoji: "🎂", meaning: "เค้ก" },
+              { word: "cow", highlight: "c", emoji: "🐮", meaning: "วัว" }
+            ]
+          },
+          {
+            sound: "d", soundCue: "duh", phonetic: "/d/ (ดึ)",
+            tip: "แตะปลายลิ้นหลังฟันบน ดึ, dog",
+            words: [
+              { word: "dog", highlight: "d", emoji: "🐶", meaning: "สุนัข" },
+              { word: "duck", highlight: "d", emoji: "🦆", meaning: "เป็ด" },
+              { word: "drum", highlight: "d", emoji: "🥁", meaning: "กลอง" },
+              { word: "door", highlight: "d", emoji: "🚪", meaning: "ประตู" }
+            ]
+          },
+          {
+            sound: "e", soundCue: "eh", phonetic: "/e/ (เอะ)",
+            tip: "ยิ้มกว้างเล็กน้อย ออกเสียง เอะ, egg",
+            words: [
+              { word: "egg", highlight: "e", emoji: "🥚", meaning: "ไข่" },
+              { word: "elephant", highlight: "e", emoji: "🐘", meaning: "ช้าง" },
+              { word: "elf", highlight: "e", emoji: "🧝", meaning: "เอลฟ์" },
+              { word: "elbow", highlight: "e", emoji: "💪", meaning: "ข้อศอก" }
+            ]
+          },
+          {
+            sound: "f", soundCue: "fuh", phonetic: "/f/ (ฟึ)",
+            tip: "แตะฟันบนที่ริมฝีปากล่างแล้วเป่าลม ฟึ, fish",
+            words: [
+              { word: "fish", highlight: "f", emoji: "🐟", meaning: "ปลา" },
+              { word: "frog", highlight: "f", emoji: "🐸", meaning: "กบ" },
+              { word: "fan", highlight: "f", emoji: "🪭", meaning: "พัด" },
+              { word: "fox", highlight: "f", emoji: "🦊", meaning: "สุนัขจิ้งจอก" }
+            ]
+          },
+          {
+            sound: "g", soundCue: "guh", phonetic: "/ɡ/ (กึ)",
+            tip: "ออกเสียงในลำคอ กึ, goat",
+            words: [
+              { word: "goat", highlight: "g", emoji: "🐐", meaning: "แพะ" },
+              { word: "grape", highlight: "g", emoji: "🍇", meaning: "องุ่น" },
+              { word: "girl", highlight: "g", emoji: "👧", meaning: "เด็กผู้หญิง" },
+              { word: "gift", highlight: "g", emoji: "🎁", meaning: "ของขวัญ" }
+            ]
+          },
+          {
+            sound: "h", soundCue: "huh", phonetic: "/h/ (ฮึ)",
+            tip: "พ่นลมอุ่นๆ ออกจากปาก ฮึ, hat",
+            words: [
+              { word: "hat", highlight: "h", emoji: "🎩", meaning: "หมวก" },
+              { word: "horse", highlight: "h", emoji: "🐴", meaning: "ม้า" },
+              { word: "house", highlight: "h", emoji: "🏠", meaning: "บ้าน" },
+              { word: "hand", highlight: "h", emoji: "✋", meaning: "มือ" }
+            ]
+          },
+          {
+            sound: "i", soundCue: "ih", phonetic: "/ɪ/ (อิ)",
+            tip: "ออกเสียงสั้นๆ อิ, igloo",
+            words: [
+              { word: "igloo", highlight: "i", emoji: "🏔️", meaning: "บ้านน้ำแข็ง" },
+              { word: "ink", highlight: "i", emoji: "🖋️", meaning: "หมึก" },
+              { word: "insect", highlight: "i", emoji: "🐞", meaning: "แมลง" },
+              { word: "iguana", highlight: "i", emoji: "🦎", meaning: "อีกัวน่า" }
+            ]
+          },
+          {
+            sound: "j", soundCue: "juh", phonetic: "/dʒ/ (จึ)",
+            tip: "ทำปากจู๋เล็กน้อย จึ, jam",
+            words: [
+              { word: "jam", highlight: "j", emoji: "🍓", meaning: "แยม" },
+              { word: "jet", highlight: "j", emoji: "✈️", meaning: "เครื่องบินเจ็ต" },
+              { word: "juice", highlight: "j", emoji: "🧃", meaning: "น้ำผลไม้" },
+              { word: "jelly", highlight: "j", emoji: "🍮", meaning: "เยลลี่" }
+            ]
+          },
+          {
+            sound: "k", soundCue: "kuh", phonetic: "/k/ (คึ)",
+            tip: "พ่นลมสั้นๆ จากลำคอ คึ, kite",
+            words: [
+              { word: "kite", highlight: "k", emoji: "🪁", meaning: "ว่าว" },
+              { word: "king", highlight: "k", emoji: "👑", meaning: "พระราชา" },
+              { word: "key", highlight: "k", emoji: "🔑", meaning: "กุญแจ" },
+              { word: "kangaroo", highlight: "k", emoji: "🦘", meaning: "จิงโจ้" }
+            ]
+          },
+          {
+            sound: "l", soundCue: "luh", phonetic: "/l/ (ลึ)",
+            tip: "แตะปลายลิ้นที่เพดานปาก ลึ, lion",
+            words: [
+              { word: "lion", highlight: "l", emoji: "🦁", meaning: "สิงโต" },
+              { word: "lemon", highlight: "l", emoji: "🍋", meaning: "มะนาว" },
+              { word: "leaf", highlight: "l", emoji: "🍃", meaning: "ใบไม้" },
+              { word: "lamp", highlight: "l", emoji: "💡", meaning: "โคมไฟ" }
+            ]
+          },
+          {
+            sound: "m", soundCue: "muh", phonetic: "/m/ (มึ)",
+            tip: "เม้มปากแล้วฮัมเสียง มึ, moon",
+            words: [
+              { word: "moon", highlight: "m", emoji: "🌙", meaning: "พระจันทร์" },
+              { word: "monkey", highlight: "m", emoji: "🐵", meaning: "ลิง" },
+              { word: "milk", highlight: "m", emoji: "🥛", meaning: "นม" },
+              { word: "mouse", highlight: "m", emoji: "🐭", meaning: "หนู" }
+            ]
+          },
+          {
+            sound: "n", soundCue: "nuh", phonetic: "/n/ (นึ)",
+            tip: "แตะลิ้นด้านบนแล้วออกเสียงขึ้นจมูก นึ, nest",
+            words: [
+              { word: "nest", highlight: "n", emoji: "🪹", meaning: "รังนก" },
+              { word: "nose", highlight: "n", emoji: "👃", meaning: "จมูก" },
+              { word: "nut", highlight: "n", emoji: "🥜", meaning: "ถั่ว" },
+              { word: "net", highlight: "n", emoji: "🥅", meaning: "ตาข่าย" }
+            ]
+          },
+          {
+            sound: "o", soundCue: "aw", phonetic: "/ɒ/ (เอาะ)",
+            tip: "ทำปากกลมๆ ออกเสียง เอาะ, octopus",
+            words: [
+              { word: "octopus", highlight: "o", emoji: "🐙", meaning: "ปลาหมึกยักษ์" },
+              { word: "orange", highlight: "o", emoji: "🍊", meaning: "ส้ม" },
+              { word: "owl", highlight: "o", emoji: "🦉", meaning: "นกฮูก" },
+              { word: "ox", highlight: "o", emoji: "🐂", meaning: "วัวตัวผู้" }
+            ]
+          },
+          {
+            sound: "p", soundCue: "puh", phonetic: "/p/ (พึ)",
+            tip: "เม้มริมฝีปากแล้วระเบิดลม พึ, pig",
+            words: [
+              { word: "pig", highlight: "p", emoji: "🐷", meaning: "หมู" },
+              { word: "pen", highlight: "p", emoji: "🖊️", meaning: "ปากกา" },
+              { word: "pizza", highlight: "p", emoji: "🍕", meaning: "พิซซ่า" },
+              { word: "panda", highlight: "p", emoji: "🐼", meaning: "แพนด้า" }
+            ]
+          },
+          {
+            sound: "q", soundCue: "kwuh", phonetic: "/kw/ (ควึ)",
+            tip: "ห่อปากแล้วออกเสียง ควึ, queen",
+            words: [
+              { word: "queen", highlight: "q", emoji: "👸", meaning: "พระราชินี" },
+              { word: "quilt", highlight: "q", emoji: "🛏️", meaning: "ผ้านวม" },
+              { word: "question", highlight: "q", emoji: "❓", meaning: "คำถาม" },
+              { word: "quiet", highlight: "q", emoji: "🤫", meaning: "เงียบ" }
+            ]
+          },
+          {
+            sound: "r", soundCue: "ruh", phonetic: "/r/ (รึ)",
+            tip: "ม้วนปลายลิ้นขึ้นเล็กน้อย รึ, rabbit",
+            words: [
+              { word: "rabbit", highlight: "r", emoji: "🐰", meaning: "กระต่าย" },
+              { word: "rain", highlight: "r", emoji: "🌧️", meaning: "ฝน" },
+              { word: "robot", highlight: "r", emoji: "🤖", meaning: "หุ่นยนต์" },
+              { word: "rose", highlight: "r", emoji: "🌹", meaning: "ดอกกุหลาบ" }
+            ]
+          },
+          {
+            sound: "s", soundCue: "suh", phonetic: "/s/ (สึ)",
+            tip: "ทำเสียงเหมือนงูขู่ สึ, sun",
+            words: [
+              { word: "sun", highlight: "s", emoji: "☀️", meaning: "พระอาทิตย์" },
+              { word: "snake", highlight: "s", emoji: "🐍", meaning: "งู" },
+              { word: "sock", highlight: "s", emoji: "🧦", meaning: "ถุงเท้า" },
+              { word: "star", highlight: "s", emoji: "⭐", meaning: "ดาว" }
+            ]
+          },
+          {
+            sound: "t", soundCue: "tuh", phonetic: "/t/ (ทึ)",
+            tip: "แตะปลายลิ้นหลังฟันบนแล้วพ่นลม ทึ, tiger",
+            words: [
+              { word: "tiger", highlight: "t", emoji: "🐯", meaning: "เสือ" },
+              { word: "tree", highlight: "t", emoji: "🌳", meaning: "ต้นไม้" },
+              { word: "tent", highlight: "t", emoji: "⛺", meaning: "เต็นท์" },
+              { word: "train", highlight: "t", emoji: "🚂", meaning: "รถไฟ" }
+            ]
+          },
+          {
+            sound: "u", soundCue: "uh", phonetic: "/ʌ/ (อะ)",
+            tip: "อ้าปากสบายๆ ออกเสียงสั้น อะ, umbrella",
+            words: [
+              { word: "umbrella", highlight: "u", emoji: "☂️", meaning: "ร่ม" },
+              { word: "up", highlight: "u", emoji: "⬆️", meaning: "ขึ้น" },
+              { word: "uncle", highlight: "u", emoji: "👨", meaning: "คุณลุง" },
+              { word: "under", highlight: "u", emoji: "⬇️", meaning: "ข้างใต้" }
+            ]
+          },
+          {
+            sound: "v", soundCue: "vuh", phonetic: "/v/ (ฝึ/วึ)",
+            tip: "แตะฟันบนที่ริมฝีปากล่างให้สั่น วึ, van",
+            words: [
+              { word: "van", highlight: "v", emoji: "🚐", meaning: "รถตู้" },
+              { word: "violin", highlight: "v", emoji: "🎻", meaning: "ไวโอลิน" },
+              { word: "vase", highlight: "v", emoji: "🏺", meaning: "แจกัน" },
+              { word: "vest", highlight: "v", emoji: "🦺", meaning: "เสื้อกั๊ก" }
+            ]
+          },
+          {
+            sound: "w", soundCue: "wuh", phonetic: "/w/ (วึ)",
+            tip: "ห่อปากกลมแล้วเปิดออก วึ, whale",
+            words: [
+              { word: "whale", highlight: "w", emoji: "🐳", meaning: "วาฬ" },
+              { word: "watch", highlight: "w", emoji: "⌚", meaning: "นาฬิกา" },
+              { word: "water", highlight: "w", emoji: "💧", meaning: "น้ำ" },
+              { word: "wolf", highlight: "w", emoji: "🐺", meaning: "หมาป่า" }
+            ]
+          },
+          {
+            sound: "x", soundCue: "cks", phonetic: "/ks/ (คสึ)",
+            tip: "ออกเสียง คึ+สึ ต่อกันเร็วๆ คสึ, box",
+            words: [
+              { word: "box", highlight: "x", emoji: "📦", meaning: "กล่อง" },
+              { word: "fox", highlight: "x", emoji: "🦊", meaning: "สุนัขจิ้งจอก" },
+              { word: "six", highlight: "x", emoji: "6️⃣", meaning: "เลขหก" },
+              { word: "x-ray", highlight: "x", emoji: "🩻", meaning: "เอกซเรย์" }
+            ]
+          },
+          {
+            sound: "y", soundCue: "yuh", phonetic: "/j/ (ยึ)",
+            tip: "ยิ้มเล็กน้อยแล้วออกเสียง ยึ, yo-yo",
+            words: [
+              { word: "yo-yo", highlight: "y", emoji: "🪀", meaning: "โยโย่" },
+              { word: "yellow", highlight: "y", emoji: "💛", meaning: "สีเหลือง" },
+              { word: "yak", highlight: "y", emoji: "🐃", meaning: "จามรี" },
+              { word: "yogurt", highlight: "y", emoji: "🥣", meaning: "โยเกิร์ต" }
+            ]
+          },
+          {
+            sound: "z", soundCue: "zz", phonetic: "/z/ (ซึ)",
+            tip: "ทำเสียงสั่นเหมือนผึ้งบิน ซึ, zebra",
+            words: [
+              { word: "zebra", highlight: "z", emoji: "🦓", meaning: "ม้าลาย" },
+              { word: "zoo", highlight: "z", emoji: "🦁", meaning: "สวนสัตว์" },
+              { word: "zero", highlight: "z", emoji: "0️⃣", meaning: "เลขศูนย์" },
+              { word: "zipper", highlight: "z", emoji: "🤐", meaning: "ซิป" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "สระเสียงสั้น",
+        emoji: "🐸",
+        color: "#FF9F1C",
+        dark: "#D97F00",
+        bg: "#FFF6E5",
+        sounds: [
+          {
+            sound: "-at", soundCue: "at", phonetic: "/æt/ (แอท)",
+            tip: "รวมเสียง แอะ + ทึ เป็น แอท",
+            words: [
+              { word: "bat", highlight: "at", emoji: "🦇", meaning: "ค้างคาว" },
+              { word: "rat", highlight: "at", emoji: "🐀", meaning: "หนู" },
+              { word: "mat", highlight: "at", emoji: "🧘", meaning: "เสื่อ" },
+              { word: "hat", highlight: "at", emoji: "👒", meaning: "หมวก" },
+              { word: "cat", highlight: "at", emoji: "🐱", meaning: "แมว" },
+              { word: "sat", highlight: "at", emoji: "🪑", meaning: "นั่งแล้ว" },
+              { word: "pat", highlight: "at", emoji: "👋", meaning: "ตบเบาๆ" },
+              { word: "fat", highlight: "at", emoji: "🐷", meaning: "อ้วน" },
+              { word: "chat", highlight: "at", emoji: "💬", meaning: "พูดคุย" },
+              { word: "flat", highlight: "at", emoji: "📏", meaning: "แบนราบ" },
+              { word: "that", highlight: "at", emoji: "👉", meaning: "นั่น" },
+              { word: "vat", highlight: "at", emoji: "🛢️", meaning: "ถังใหญ่" }
+            ]
+          },
+          {
+            sound: "-an", soundCue: "ann", phonetic: "/æn/ (แอน)",
+            tip: "รวมเสียง แอะ + นึ เป็น แอน",
+            words: [
+              { word: "can", highlight: "an", emoji: "🥫", meaning: "กระป๋อง" },
+              { word: "man", highlight: "an", emoji: "👨", meaning: "ผู้ชาย" },
+              { word: "pan", highlight: "an", emoji: "🍳", meaning: "กระทะ" },
+              { word: "fan", highlight: "an", emoji: "🪭", meaning: "พัดลม / พัด" },
+              { word: "van", highlight: "an", emoji: "🚐", meaning: "รถตู้" },
+              { word: "ran", highlight: "an", emoji: "🏃", meaning: "วิ่งแล้ว" },
+              { word: "tan", highlight: "an", emoji: "🏖️", meaning: "สีแทน" },
+              { word: "plan", highlight: "an", emoji: "🗺️", meaning: "แผนการ" },
+              { word: "scan", highlight: "an", emoji: "🔍", meaning: "สแกน" },
+              { word: "bran", highlight: "an", emoji: "🌾", meaning: "รำข้าว" },
+              { word: "clan", highlight: "an", emoji: "👪", meaning: "กลุ่ม / ตระกูล" },
+              { word: "span", highlight: "an", emoji: "🌉", meaning: "ช่วงกว้าง" }
+            ]
+          },
+          {
+            sound: "-ap", soundCue: "app", phonetic: "/æp/ (แอพ)",
+            tip: "รวมเสียง แอะ + พึ เป็น แอพ",
+            words: [
+              { word: "cap", highlight: "ap", emoji: "🧢", meaning: "หมวกแก๊ป" },
+              { word: "map", highlight: "ap", emoji: "🗺️", meaning: "แผนที่" },
+              { word: "nap", highlight: "ap", emoji: "😴", meaning: "งีบหลับ" },
+              { word: "tap", highlight: "ap", emoji: "🚰", meaning: "ก๊อกน้ำ / แตะ" },
+              { word: "lap", highlight: "ap", emoji: "🏃", meaning: "ตัก / รอบสนาม" },
+              { word: "clap", highlight: "ap", emoji: "👏", meaning: "ปรบมือ" },
+              { word: "slap", highlight: "ap", emoji: "✋", meaning: "ตีเบาๆ" },
+              { word: "snap", highlight: "ap", emoji: "🫰", meaning: "ดีดนิ้ว" },
+              { word: "trap", highlight: "ap", emoji: "🪤", meaning: "กับดัก" },
+              { word: "flap", highlight: "ap", emoji: "🦅", meaning: "กระพือปีก" },
+              { word: "gap", highlight: "ap", emoji: "↔️", meaning: "ช่องว่าง" },
+              { word: "wrap", highlight: "ap", emoji: "🎁", meaning: "ห่อของขวัญ" }
+            ]
+          },
+          {
+            sound: "-en", soundCue: "en", phonetic: "/en/ (เอ็น)",
+            tip: "รวมเสียง เอะ + นึ เป็น เอ็น",
+            words: [
+              { word: "hen", highlight: "en", emoji: "🐔", meaning: "แม่ไก่" },
+              { word: "pen", highlight: "en", emoji: "🖊️", meaning: "ปากกา" },
+              { word: "ten", highlight: "en", emoji: "🔟", meaning: "เลขสิบ" },
+              { word: "men", highlight: "en", emoji: "👨‍👨‍👦", meaning: "ผู้ชายหลายคน" },
+              { word: "den", highlight: "en", emoji: "🐻", meaning: "ถ้ำสัตว์" },
+              { word: "zen", highlight: "en", emoji: "🧘", meaning: "ความสงบ" },
+              { word: "yen", highlight: "en", emoji: "💴", meaning: "เงินเยน" },
+              { word: "then", highlight: "en", emoji: "⏭️", meaning: "จากนั้น" },
+              { word: "when", highlight: "en", emoji: "⏰", meaning: "เมื่อไร" },
+              { word: "glen", highlight: "en", emoji: "🏞️", meaning: "หุบเขาแคบ" },
+              { word: "wren", highlight: "en", emoji: "🐦", meaning: "นกกระจิบ" },
+              { word: "open", highlight: "en", emoji: "📂", meaning: "เปิด" }
+            ]
+          },
+          {
+            sound: "-ed", soundCue: "edd", phonetic: "/ed/ (เอ็ด)",
+            tip: "รวมเสียง เอะ + ดึ เป็น เอ็ด",
+            words: [
+              { word: "bed", highlight: "ed", emoji: "🛏️", meaning: "เตียงนอน" },
+              { word: "red", highlight: "ed", emoji: "🔴", meaning: "สีแดง" },
+              { word: "fed", highlight: "ed", emoji: "🍽️", meaning: "ให้อาหารแล้ว" },
+              { word: "led", highlight: "ed", emoji: "🧭", meaning: "นำทางแล้ว" },
+              { word: "wed", highlight: "ed", emoji: "💍", meaning: "แต่งงาน" },
+              { word: "shed", highlight: "ed", emoji: "🏚️", meaning: "โรงเก็บของ" },
+              { word: "sled", highlight: "ed", emoji: "🛷", meaning: "เลื่อนหิมะ" },
+              { word: "fled", highlight: "ed", emoji: "💨", meaning: "หนีไปแล้ว" },
+              { word: "bred", highlight: "ed", emoji: "🐣", meaning: "เพาะพันธุ์" },
+              { word: "shred", highlight: "ed", emoji: "📄", meaning: "ฉีกเป็นชิ้นเล็ก" },
+              { word: "tread", highlight: "ed", emoji: "👣", meaning: "เหยียบย่าง" },
+              { word: "spread", highlight: "ed", emoji: "🧈", meaning: "ทา / แผ่ออก" }
+            ]
+          },
+          {
+            sound: "-ig", soundCue: "igg", phonetic: "/ɪɡ/ (อิก)",
+            tip: "รวมเสียง อิ + กึ เป็น อิก",
+            words: [
+              { word: "pig", highlight: "ig", emoji: "🐷", meaning: "หมู" },
+              { word: "big", highlight: "ig", emoji: "🐘", meaning: "ใหญ่" },
+              { word: "dig", highlight: "ig", emoji: "⛏️", meaning: "ขุด" },
+              { word: "wig", highlight: "ig", emoji: "👩", meaning: "วิกผม" },
+              { word: "fig", highlight: "ig", emoji: "🫐", meaning: "ลูกมะเดื่อ" },
+              { word: "rig", highlight: "ig", emoji: "🚛", meaning: "รถบรรทุกใหญ่" },
+              { word: "jig", highlight: "ig", emoji: "💃", meaning: "เต้นรำ" },
+              { word: "twig", highlight: "ig", emoji: "🌿", meaning: "กิ่งไม้เล็ก" },
+              { word: "gig", highlight: "ig", emoji: "🎸", meaning: "การแสดงดนตรี" },
+              { word: "brig", highlight: "ig", emoji: "⛵", meaning: "เรือใบสองเสา" },
+              { word: "swig", highlight: "ig", emoji: "🥤", meaning: "จิบน้ำอึกใหญ่" },
+              { word: "zig", highlight: "ig", emoji: "⚡", meaning: "ซิกแซ็ก" }
+            ]
+          },
+          {
+            sound: "-in", soundCue: "inn", phonetic: "/ɪn/ (อิน)",
+            tip: "รวมเสียง อิ + นึ เป็น อิน",
+            words: [
+              { word: "bin", highlight: "in", emoji: "🗑️", meaning: "ถังขยะ" },
+              { word: "fin", highlight: "in", emoji: "🦈", meaning: "ครีบปลา" },
+              { word: "pin", highlight: "in", emoji: "📌", meaning: "เข็มหมุด" },
+              { word: "tin", highlight: "in", emoji: "🥫", meaning: "กระป๋องดีบุก" },
+              { word: "win", highlight: "in", emoji: "🏆", meaning: "ชนะ" },
+              { word: "chin", highlight: "in", emoji: "🙂", meaning: "คาง" },
+              { word: "grin", highlight: "in", emoji: "😁", meaning: "ยิ้มกว้าง" },
+              { word: "shin", highlight: "in", emoji: "🦵", meaning: "หน้าแข้ง" },
+              { word: "skin", highlight: "in", emoji: "✋", meaning: "ผิวหนัง" },
+              { word: "spin", highlight: "in", emoji: "🌀", meaning: "หมุน" },
+              { word: "thin", highlight: "in", emoji: "📄", meaning: "บาง / ผอม" },
+              { word: "twin", highlight: "in", emoji: "👯", meaning: "ฝาแฝด" }
+            ]
+          },
+          {
+            sound: "-op", soundCue: "op", phonetic: "/ɒp/ (ออพ)",
+            tip: "รวมเสียง เอาะ + พึ เป็น ออพ",
+            words: [
+              { word: "hop", highlight: "op", emoji: "🐰", meaning: "กระโดด" },
+              { word: "mop", highlight: "op", emoji: "🧹", meaning: "ไม้ถูพื้น" },
+              { word: "top", highlight: "op", emoji: "🔝", meaning: "ด้านบน" },
+              { word: "pop", highlight: "op", emoji: "🍿", meaning: "ป๊อปคอร์น" },
+              { word: "cop", highlight: "op", emoji: "👮", meaning: "ตำรวจ" },
+              { word: "shop", highlight: "op", emoji: "🛍️", meaning: "ร้านค้า" },
+              { word: "stop", highlight: "op", emoji: "🛑", meaning: "หยุด" },
+              { word: "drop", highlight: "op", emoji: "💧", meaning: "หยด / ทำตก" },
+              { word: "crop", highlight: "op", emoji: "🌾", meaning: "พืชผล" },
+              { word: "flop", highlight: "op", emoji: "🩴", meaning: "ล้มฟุบ" },
+              { word: "chop", highlight: "op", emoji: "🪓", meaning: "สับ" },
+              { word: "plop", highlight: "op", emoji: "💦", meaning: "เสียงตกน้ำ" }
+            ]
+          },
+          {
+            sound: "-ot", soundCue: "ott", phonetic: "/ɒt/ (อ็อท)",
+            tip: "รวมเสียง เอาะ + ทึ เป็น อ็อท",
+            words: [
+              { word: "cot", highlight: "ot", emoji: "🛏️", meaning: "เตียงเด็ก" },
+              { word: "dot", highlight: "ot", emoji: "⚫", meaning: "จุด" },
+              { word: "hot", highlight: "ot", emoji: "🔥", meaning: "ร้อน" },
+              { word: "pot", highlight: "ot", emoji: "🍲", meaning: "หม้อ" },
+              { word: "lot", highlight: "ot", emoji: "📦", meaning: "จำนวนมาก" },
+              { word: "not", highlight: "ot", emoji: "🚫", meaning: "ไม่" },
+              { word: "got", highlight: "ot", emoji: "🎁", meaning: "ได้รับแล้ว" },
+              { word: "jot", highlight: "ot", emoji: "✏️", meaning: "จดบันทึกสั้นๆ" },
+              { word: "knot", highlight: "ot", emoji: "🪢", meaning: "ปมเชือก" },
+              { word: "plot", highlight: "ot", emoji: "🗺️", meaning: "โครงเรื่อง / แปลงดิน" },
+              { word: "shot", highlight: "ot", emoji: "🏀", meaning: "ยิง / ชู้ต" },
+              { word: "spot", highlight: "ot", emoji: "🐞", meaning: "จุดลาย" }
+            ]
+          },
+          {
+            sound: "-ug", soundCue: "ugg", phonetic: "/ʌɡ/ (อั๊ก)",
+            tip: "รวมเสียง อะ + กึ เป็น อั๊ก",
+            words: [
+              { word: "bug", highlight: "ug", emoji: "🐞", meaning: "แมลง" },
+              { word: "hug", highlight: "ug", emoji: "🤗", meaning: "กอด" },
+              { word: "mug", highlight: "ug", emoji: "☕", meaning: "แก้วมัค" },
+              { word: "rug", highlight: "ug", emoji: "🧶", meaning: "พรม" },
+              { word: "jug", highlight: "ug", emoji: "🏺", meaning: "เหยือก" },
+              { word: "tug", highlight: "ug", emoji: "🪢", meaning: "ดึง" },
+              { word: "dug", highlight: "ug", emoji: "🕳️", meaning: "ขุดแล้ว" },
+              { word: "pug", highlight: "ug", emoji: "🐶", meaning: "สุนัขปั๊ก" },
+              { word: "plug", highlight: "ug", emoji: "🔌", meaning: "ปลั๊กไฟ" },
+              { word: "slug", highlight: "ug", emoji: "🐌", meaning: "ทาก" },
+              { word: "snug", highlight: "ug", emoji: "🛌", meaning: "อบอุ่นสบาย" },
+              { word: "shrug", highlight: "ug", emoji: "🤷", meaning: "ยักไหล่" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "พยัญชนะควบ & คู่",
+        emoji: "🐢",
+        color: "#2EC4B6",
+        dark: "#1FA396",
+        bg: "#E8FAF8",
+        sounds: [
+          {
+            sound: "sh", soundCue: "shh", phonetic: "/ʃ/ (ชู่)",
+            tip: "ทำปากจู๋เหมือนบอกให้เงียบ ชู่ว์!",
+            words: [
+              { word: "ship", highlight: "sh", emoji: "🚢", meaning: "เรือ" },
+              { word: "fish", highlight: "sh", emoji: "🐟", meaning: "ปลา" },
+              { word: "shoe", highlight: "sh", emoji: "👟", meaning: "รองเท้า" },
+              { word: "sheep", highlight: "sh", emoji: "🐑", meaning: "แกะ" },
+              { word: "shop", highlight: "sh", emoji: "🛍️", meaning: "ร้านค้า" },
+              { word: "shark", highlight: "sh", emoji: "🦈", meaning: "ฉลาม" },
+              { word: "shell", highlight: "sh", emoji: "🐚", meaning: "เปลือกหอย" },
+              { word: "shirt", highlight: "sh", emoji: "👕", meaning: "เสื้อเชิ้ต" },
+              { word: "brush", highlight: "sh", emoji: "🪥", meaning: "แปรง" },
+              { word: "wash", highlight: "sh", emoji: "🧼", meaning: "ล้าง" },
+              { word: "dish", highlight: "sh", emoji: "🍽️", meaning: "จาน" },
+              { word: "wish", highlight: "sh", emoji: "🌠", meaning: "อธิษฐาน" }
+            ]
+          },
+          {
+            sound: "ch", soundCue: "chuh", phonetic: "/tʃ/ (ชึ)",
+            tip: "พ่นลมแรงๆ เหมือนเสียงรถไฟ ชึ!",
+            words: [
+              { word: "chair", highlight: "ch", emoji: "🪑", meaning: "เก้าอี้" },
+              { word: "cheese", highlight: "ch", emoji: "🧀", meaning: "ชีส" },
+              { word: "chick", highlight: "ch", emoji: "🐥", meaning: "ลูกเจี๊ยบ" },
+              { word: "cherry", highlight: "ch", emoji: "🍒", meaning: "เชอร์รี่" },
+              { word: "chin", highlight: "ch", emoji: "🙂", meaning: "คาง" },
+              { word: "chip", highlight: "ch", emoji: "🍟", meaning: "มันฝรั่งทอด" },
+              { word: "chop", highlight: "ch", emoji: "🪓", meaning: "สับ" },
+              { word: "chest", highlight: "ch", emoji: "🧰", meaning: "หีบ / หน้าอก" },
+              { word: "lunch", highlight: "ch", emoji: "🍱", meaning: "อาหารกลางวัน" },
+              { word: "bench", highlight: "ch", emoji: "🪑", meaning: "ม้านั่ง" },
+              { word: "beach", highlight: "ch", emoji: "🏖️", meaning: "ชายหาด" },
+              { word: "watch", highlight: "ch", emoji: "⌚", meaning: "นาฬิกา" }
+            ]
+          },
+          {
+            sound: "th", soundCue: "thuh", phonetic: "/θ/ (ธึ)",
+            tip: "แลบลิ้นแตะฟันบนเบาๆ แล้วเป่าลม",
+            words: [
+              { word: "three", highlight: "th", emoji: "3️⃣", meaning: "เลขสาม" },
+              { word: "thumb", highlight: "th", emoji: "👍", meaning: "นิ้วโป้ง" },
+              { word: "bath", highlight: "th", emoji: "🛁", meaning: "อาบน้ำ" },
+              { word: "teeth", highlight: "th", emoji: "🦷", meaning: "ฟัน" },
+              { word: "think", highlight: "th", emoji: "💭", meaning: "คิด" },
+              { word: "thank", highlight: "th", emoji: "🙏", meaning: "ขอบคุณ" },
+              { word: "thick", highlight: "th", emoji: "📕", meaning: "หนา" },
+              { word: "thin", highlight: "th", emoji: "📄", meaning: "บาง / ผอม" },
+              { word: "thorn", highlight: "th", emoji: "🌹", meaning: "หนาม" },
+              { word: "cloth", highlight: "th", emoji: "🧣", meaning: "ผ้า" },
+              { word: "moth", highlight: "th", emoji: "🦋", meaning: "ผีเสื้อกลางคืน" },
+              { word: "path", highlight: "th", emoji: "🛤️", meaning: "ทางเดิน" }
+            ]
+          },
+          {
+            sound: "wh", soundCue: "wuh", phonetic: "/w/ (วึ)",
+            tip: "ห่อปากกลมแล้วเป่าลมเบาๆ วึ",
+            words: [
+              { word: "whale", highlight: "wh", emoji: "🐳", meaning: "วาฬ" },
+              { word: "wheel", highlight: "wh", emoji: "🛞", meaning: "ล้อ" },
+              { word: "white", highlight: "wh", emoji: "⚪", meaning: "สีขาว" },
+              { word: "when", highlight: "wh", emoji: "⏰", meaning: "เมื่อไร" },
+              { word: "where", highlight: "wh", emoji: "📍", meaning: "ที่ไหน" },
+              { word: "what", highlight: "wh", emoji: "❓", meaning: "อะไร" },
+              { word: "why", highlight: "wh", emoji: "🤔", meaning: "ทำไม" },
+              { word: "whip", highlight: "wh", emoji: "🥣", meaning: "ตีวิปครีม" },
+              { word: "whisk", highlight: "wh", emoji: "🍳", meaning: "ตะกร้อมือ" },
+              { word: "whisper", highlight: "wh", emoji: "🤫", meaning: "กระซิบ" },
+              { word: "whistle", highlight: "wh", emoji: "🎶", meaning: "นกหวีด / ผิวปาก" },
+              { word: "wheat", highlight: "wh", emoji: "🌾", meaning: "ข้าวสาลี" }
+            ]
+          },
+          {
+            sound: "ph", soundCue: "fuh", phonetic: "/f/ (ฟึ)",
+            tip: "ตัว p คู่กับ h ออกเสียงเหมือน f คือ ฟึ",
+            words: [
+              { word: "phone", highlight: "ph", emoji: "📱", meaning: "โทรศัพท์" },
+              { word: "photo", highlight: "ph", emoji: "📷", meaning: "รูปถ่าย" },
+              { word: "elephant", highlight: "ph", emoji: "🐘", meaning: "ช้าง" },
+              { word: "dolphin", highlight: "ph", emoji: "🐬", meaning: "โลมา" },
+              { word: "alphabet", highlight: "ph", emoji: "🔤", meaning: "ตัวอักษร" },
+              { word: "graph", highlight: "ph", emoji: "📊", meaning: "กราฟ" },
+              { word: "trophy", highlight: "ph", emoji: "🏆", meaning: "ถ้วยรางวัล" },
+              { word: "sphere", highlight: "ph", emoji: "🔮", meaning: "ทรงกลม" },
+              { word: "nephew", highlight: "ph", emoji: "👦", meaning: "หลานชาย" },
+              { word: "orphan", highlight: "ph", emoji: "🧒", meaning: "เด็กกำพร้า" },
+              { word: "phantom", highlight: "ph", emoji: "👻", meaning: "ภูตผี" },
+              { word: "phrase", highlight: "ph", emoji: "💬", meaning: "วลี" }
+            ]
+          },
+          {
+            sound: "bl", soundCue: "bluh", phonetic: "/bl/ (บลึ)",
+            tip: "ออกเสียง บึ + ลึ ต่อกันเร็วๆ",
+            words: [
+              { word: "blue", highlight: "bl", emoji: "🔵", meaning: "สีฟ้า" },
+              { word: "black", highlight: "bl", emoji: "⚫", meaning: "สีดำ" },
+              { word: "block", highlight: "bl", emoji: "🧱", meaning: "บล็อก" },
+              { word: "blow", highlight: "bl", emoji: "🌬️", meaning: "เป่า" },
+              { word: "blink", highlight: "bl", emoji: "😉", meaning: "กะพริบตา" },
+              { word: "blanket", highlight: "bl", emoji: "🛏️", meaning: "ผ้าห่ม" },
+              { word: "blade", highlight: "bl", emoji: "🔪", meaning: "ใบมีด" },
+              { word: "bloom", highlight: "bl", emoji: "🌸", meaning: "ดอกไม้บาน" },
+              { word: "blush", highlight: "bl", emoji: "😊", meaning: "หน้าแดง" },
+              { word: "blend", highlight: "bl", emoji: "🥤", meaning: "ผสม / ปั่น" },
+              { word: "blast", highlight: "bl", emoji: "🚀", meaning: "พุ่งทะยาน" },
+              { word: "blaze", highlight: "bl", emoji: "🔥", meaning: "เปลวไฟลุก" }
+            ]
+          },
+          {
+            sound: "cl", soundCue: "kluh", phonetic: "/kl/ (คลึ)",
+            tip: "ออกเสียง คึ + ลึ ต่อกันเร็วๆ",
+            words: [
+              { word: "clap", highlight: "cl", emoji: "👏", meaning: "ปรบมือ" },
+              { word: "clock", highlight: "cl", emoji: "🕰️", meaning: "นาฬิกา" },
+              { word: "cloud", highlight: "cl", emoji: "☁️", meaning: "ก้อนเมฆ" },
+              { word: "clown", highlight: "cl", emoji: "🤡", meaning: "ตัวตลก" },
+              { word: "clean", highlight: "cl", emoji: "🧼", meaning: "สะอาด" },
+              { word: "climb", highlight: "cl", emoji: "🧗", meaning: "ปีนป่าย" },
+              { word: "close", highlight: "cl", emoji: "🚪", meaning: "ปิด" },
+              { word: "clip", highlight: "cl", emoji: "📎", meaning: "คลิปหนีบ" },
+              { word: "class", highlight: "cl", emoji: "🏫", meaning: "ห้องเรียน" },
+              { word: "clay", highlight: "cl", emoji: "🏺", meaning: "ดินเหนียว" },
+              { word: "cliff", highlight: "cl", emoji: "🏔️", meaning: "หน้าผา" },
+              { word: "club", highlight: "cl", emoji: "♣️", meaning: "ชมรม / ไม้กอล์ฟ" }
+            ]
+          },
+          {
+            sound: "fr", soundCue: "fruh", phonetic: "/fr/ (ฟรึ)",
+            tip: "ออกเสียง ฟึ + รึ ต่อกันเร็วๆ",
+            words: [
+              { word: "frog", highlight: "fr", emoji: "🐸", meaning: "กบ" },
+              { word: "fruit", highlight: "fr", emoji: "🍓", meaning: "ผลไม้" },
+              { word: "friend", highlight: "fr", emoji: "🤝", meaning: "เพื่อน" },
+              { word: "fry", highlight: "fr", emoji: "🍳", meaning: "ทอด" },
+              { word: "free", highlight: "fr", emoji: "🕊️", meaning: "อิสระ / ฟรี" },
+              { word: "fresh", highlight: "fr", emoji: "🥬", meaning: "สดใหม่" },
+              { word: "front", highlight: "fr", emoji: "➡️", meaning: "ด้านหน้า" },
+              { word: "frost", highlight: "fr", emoji: "❄️", meaning: "น้ำค้างแข็ง" },
+              { word: "frame", highlight: "fr", emoji: "🖼️", meaning: "กรอบรูป" },
+              { word: "freeze", highlight: "fr", emoji: "🧊", meaning: "แช่แข็ง" },
+              { word: "friday", highlight: "fr", emoji: "📅", meaning: "วันศุกร์" },
+              { word: "frown", highlight: "fr", emoji: "😠", meaning: "ขมวดคิ้ว" }
+            ]
+          },
+          {
+            sound: "sp", soundCue: "spuh", phonetic: "/sp/ (สึ-พึ)",
+            tip: "ออกเสียง สึ แล้วตามด้วย พึ ทันที",
+            words: [
+              { word: "spoon", highlight: "sp", emoji: "🥄", meaning: "ช้อน" },
+              { word: "spider", highlight: "sp", emoji: "🕷️", meaning: "แมงมุม" },
+              { word: "sport", highlight: "sp", emoji: "⚽", meaning: "กีฬา" },
+              { word: "space", highlight: "sp", emoji: "🚀", meaning: "อวกาศ" },
+              { word: "spin", highlight: "sp", emoji: "🌀", meaning: "หมุน" },
+              { word: "spot", highlight: "sp", emoji: "🐞", meaning: "จุด" },
+              { word: "speak", highlight: "sp", emoji: "🗣️", meaning: "พูด" },
+              { word: "spell", highlight: "sp", emoji: "🔤", meaning: "สะกดคำ" },
+              { word: "speed", highlight: "sp", emoji: "⚡", meaning: "ความเร็ว" },
+              { word: "spill", highlight: "sp", emoji: "🥛", meaning: "ทำหก" },
+              { word: "splash", highlight: "sp", emoji: "💦", meaning: "สาดน้ำ" },
+              { word: "spring", highlight: "sp", emoji: "🌸", meaning: "ฤดูใบไม้ผลิ" }
+            ]
+          },
+          {
+            sound: "st", soundCue: "stuh", phonetic: "/st/ (สึ-ทึ)",
+            tip: "ออกเสียง สึ แล้วตามด้วย ทึ ทันที",
+            words: [
+              { word: "star", highlight: "st", emoji: "🌟", meaning: "ดาว" },
+              { word: "stop", highlight: "st", emoji: "🛑", meaning: "หยุด" },
+              { word: "step", highlight: "st", emoji: "👣", meaning: "ก้าว" },
+              { word: "nest", highlight: "st", emoji: "🪹", meaning: "รังนก" },
+              { word: "stem", highlight: "st", emoji: "🌱", meaning: "ลำต้น" },
+              { word: "stick", highlight: "st", emoji: "🪵", meaning: "กิ่งไม้ / ไม้" },
+              { word: "stone", highlight: "st", emoji: "🪨", meaning: "ก้อนหิน" },
+              { word: "stand", highlight: "st", emoji: "🧍", meaning: "ยืน" },
+              { word: "stamp", highlight: "st", emoji: "📮", meaning: "แสตมป์" },
+              { word: "fast", highlight: "st", emoji: "⚡", meaning: "เร็ว" },
+              { word: "list", highlight: "st", emoji: "📝", meaning: "รายการ" },
+              { word: "best", highlight: "st", emoji: "🏆", meaning: "ดีที่สุด" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "สระเสียงยาว Magic E",
+        emoji: "🐬",
+        color: "#4D96FF",
+        dark: "#2F75DB",
+        bg: "#ECF3FF",
+        sounds: [
+          {
+            sound: "a_e", soundCue: "ay", phonetic: "/eɪ/ (เอ)",
+            tip: "ตัว e ท้ายคำวิเศษ ช่วยให้ a ออกเสียง เอ",
+            words: [
+              { word: "cake", highlight: "a", emoji: "🎂", meaning: "เค้ก" },
+              { word: "make", highlight: "a", emoji: "🛠️", meaning: "ทำ" },
+              { word: "lake", highlight: "a", emoji: "🏞️", meaning: "ทะเลสาบ" },
+              { word: "snake", highlight: "a", emoji: "🐍", meaning: "งู" },
+              { word: "bake", highlight: "a", emoji: "🥐", meaning: "อบขนม" },
+              { word: "gate", highlight: "a", emoji: "⛩️", meaning: "ประตูรั้ว" },
+              { word: "late", highlight: "a", emoji: "⏰", meaning: "สาย" },
+              { word: "name", highlight: "a", emoji: "🏷️", meaning: "ชื่อ" },
+              { word: "game", highlight: "a", emoji: "🎮", meaning: "เกม" },
+              { word: "tape", highlight: "a", emoji: "📼", meaning: "เทป" },
+              { word: "wave", highlight: "a", emoji: "🌊", meaning: "คลื่น / โบกมือ" },
+              { word: "plane", highlight: "a", emoji: "✈️", meaning: "เครื่องบิน" }
+            ]
+          },
+          {
+            sound: "i_e", soundCue: "eye", phonetic: "/aɪ/ (ไอ)",
+            tip: "ตัว e ท้ายคำ ช่วยให้ i ออกเสียง ไอ",
+            words: [
+              { word: "kite", highlight: "i", emoji: "🪁", meaning: "ว่าว" },
+              { word: "bike", highlight: "i", emoji: "🚲", meaning: "จักรยาน" },
+              { word: "five", highlight: "i", emoji: "5️⃣", meaning: "เลขห้า" },
+              { word: "nine", highlight: "i", emoji: "9️⃣", meaning: "เลขเก้า" },
+              { word: "bite", highlight: "i", emoji: "🦷", meaning: "กัด" },
+              { word: "hide", highlight: "i", emoji: "🙈", meaning: "ซ่อน" },
+              { word: "ride", highlight: "i", emoji: "🏇", meaning: "ขี่" },
+              { word: "slide", highlight: "i", emoji: "🛝", meaning: "สไลเดอร์" },
+              { word: "smile", highlight: "i", emoji: "😊", meaning: "ยิ้ม" },
+              { word: "time", highlight: "i", emoji: "⌚", meaning: "เวลา" },
+              { word: "pine", highlight: "i", emoji: "🌲", meaning: "ต้นสน" },
+              { word: "lime", highlight: "i", emoji: "🍋", meaning: "มะนาวเขียว" }
+            ]
+          },
+          {
+            sound: "o_e", soundCue: "oh", phonetic: "/oʊ/ (โอ)",
+            tip: "ตัว e ท้ายคำ ช่วยให้ o ออกเสียง โอ",
+            words: [
+              { word: "bone", highlight: "o", emoji: "🦴", meaning: "กระดูก" },
+              { word: "nose", highlight: "o", emoji: "👃", meaning: "จมูก" },
+              { word: "home", highlight: "o", emoji: "🏠", meaning: "บ้าน" },
+              { word: "rose", highlight: "o", emoji: "🌹", meaning: "ดอกกุหลาบ" },
+              { word: "cone", highlight: "o", emoji: "🍦", meaning: "กรวย / โคนไอติม" },
+              { word: "rope", highlight: "o", emoji: "🪢", meaning: "เชือก" },
+              { word: "hope", highlight: "o", emoji: "🌟", meaning: "ความหวัง" },
+              { word: "note", highlight: "o", emoji: "📝", meaning: "โน้ต / จดบันทึก" },
+              { word: "stone", highlight: "o", emoji: "🪨", meaning: "ก้อนหิน" },
+              { word: "globe", highlight: "o", emoji: "🌍", meaning: "ลูกโลก" },
+              { word: "smoke", highlight: "o", emoji: "💨", meaning: "ควัน" },
+              { word: "mole", highlight: "o", emoji: "🐾", meaning: "ตัวตุ่น" }
+            ]
+          },
+          {
+            sound: "u_e", soundCue: "you", phonetic: "/juː/ (ยู)",
+            tip: "ตัว e ท้ายคำ ช่วยให้ u ออกเสียง ยู",
+            words: [
+              { word: "cube", highlight: "u", emoji: "🧊", meaning: "ลูกบาศก์" },
+              { word: "tube", highlight: "u", emoji: "🧪", meaning: "หลอด" },
+              { word: "cute", highlight: "u", emoji: "🐰", meaning: "น่ารัก" },
+              { word: "mule", highlight: "u", emoji: "🐴", meaning: "ล่อ" },
+              { word: "flute", highlight: "u", emoji: "🪈", meaning: "ขลุ่ย" },
+              { word: "june", highlight: "u", emoji: "📅", meaning: "เดือนมิถุนายน" },
+              { word: "tune", highlight: "u", emoji: "🎵", meaning: "ทำนองเพลง" },
+              { word: "rule", highlight: "u", emoji: "📏", meaning: "กฎระเบียบ" },
+              { word: "huge", highlight: "u", emoji: "🐋", meaning: "ใหญ่โต" },
+              { word: "fuse", highlight: "u", emoji: "🧨", meaning: "ชนวน / ฟิวส์" },
+              { word: "duke", highlight: "u", emoji: "🤴", meaning: "ดยุก" },
+              { word: "prune", highlight: "u", emoji: "🫐", meaning: "ลูกพรุน" }
+            ]
+          },
+          {
+            sound: "ee", soundCue: "e", phonetic: "/iː/ (อี)",
+            tip: "ตัว e สองตัวคู่กัน ออกเสียง อี ยาวๆ",
+            words: [
+              { word: "bee", highlight: "ee", emoji: "🐝", meaning: "ผึ้ง" },
+              { word: "tree", highlight: "ee", emoji: "🌳", meaning: "ต้นไม้" },
+              { word: "feet", highlight: "ee", emoji: "🦶", meaning: "เท้า" },
+              { word: "green", highlight: "ee", emoji: "🟢", meaning: "สีเขียว" },
+              { word: "see", highlight: "ee", emoji: "👀", meaning: "มองเห็น" },
+              { word: "sleep", highlight: "ee", emoji: "😴", meaning: "นอนหลับ" },
+              { word: "sheep", highlight: "ee", emoji: "🐑", meaning: "แกะ" },
+              { word: "sweet", highlight: "ee", emoji: "🍬", meaning: "หวาน" },
+              { word: "cheese", highlight: "ee", emoji: "🧀", meaning: "ชีส" },
+              { word: "teeth", highlight: "ee", emoji: "🦷", meaning: "ฟัน" },
+              { word: "wheel", highlight: "ee", emoji: "🛞", meaning: "ล้อ" },
+              { word: "queen", highlight: "ee", emoji: "👸", meaning: "พระราชินี" }
+            ]
+          },
+          {
+            sound: "ea", soundCue: "e", phonetic: "/iː/ (อี)",
+            tip: "สระคู่ ea มักออกเสียง อี ยาวๆ เหมือน ee",
+            words: [
+              { word: "eat", highlight: "ea", emoji: "🍽️", meaning: "กิน" },
+              { word: "sea", highlight: "ea", emoji: "🌊", meaning: "ทะเล" },
+              { word: "tea", highlight: "ea", emoji: "🍵", meaning: "น้ำชา" },
+              { word: "read", highlight: "ea", emoji: "📖", meaning: "อ่าน" },
+              { word: "leaf", highlight: "ea", emoji: "🍃", meaning: "ใบไม้" },
+              { word: "beach", highlight: "ea", emoji: "🏖️", meaning: "ชายหาด" },
+              { word: "peach", highlight: "ea", emoji: "🍑", meaning: "ลูกพีช" },
+              { word: "clean", highlight: "ea", emoji: "🧼", meaning: "สะอาด" },
+              { word: "dream", highlight: "ea", emoji: "💭", meaning: "ความฝัน" },
+              { word: "cream", highlight: "ea", emoji: "🍦", meaning: "ครีม" },
+              { word: "seat", highlight: "ea", emoji: "💺", meaning: "ที่นั่ง" },
+              { word: "team", highlight: "ea", emoji: "🤝", meaning: "ทีม" }
+            ]
+          },
+          {
+            sound: "ie / igh", soundCue: "eye", phonetic: "/aɪ/ (ไอ)",
+            tip: "ie และ igh ออกเสียง ไอ ยาวๆ",
+            words: [
+              { word: "pie", highlight: "ie", emoji: "🥧", meaning: "พาย" },
+              { word: "tie", highlight: "ie", emoji: "👔", meaning: "เน็คไท" },
+              { word: "lie", highlight: "ie", emoji: "🛌", meaning: "นอนลง" },
+              { word: "high", highlight: "igh", emoji: "🏔️", meaning: "สูง" },
+              { word: "night", highlight: "igh", emoji: "🌙", meaning: "กลางคืน" },
+              { word: "light", highlight: "igh", emoji: "💡", meaning: "แสงไฟ" },
+              { word: "right", highlight: "igh", emoji: "✅", meaning: "ถูกต้อง / ขวา" },
+              { word: "bright", highlight: "igh", emoji: "☀️", meaning: "สว่างไสว" },
+              { word: "sight", highlight: "igh", emoji: "👀", meaning: "การมองเห็น" },
+              { word: "flight", highlight: "igh", emoji: "✈️", meaning: "เที่ยวบิน" },
+              { word: "knight", highlight: "igh", emoji: "🛡️", meaning: "อัศวิน" },
+              { word: "tight", highlight: "igh", emoji: "🪢", meaning: "แน่น" }
+            ]
+          },
+          {
+            sound: "ue / ew", soundCue: "you", phonetic: "/uː/ (อู/ยู)",
+            tip: "ue และ ew ท้ายคำออกเสียง อู หรือ ยู",
+            words: [
+              { word: "blue", highlight: "ue", emoji: "🔵", meaning: "สีฟ้า" },
+              { word: "glue", highlight: "ue", emoji: "🧴", meaning: "กาว" },
+              { word: "true", highlight: "ue", emoji: "✔️", meaning: "จริง" },
+              { word: "clue", highlight: "ue", emoji: "🔍", meaning: "เบาะแส" },
+              { word: "new", highlight: "ew", emoji: "✨", meaning: "ใหม่" },
+              { word: "few", highlight: "ew", emoji: "🤏", meaning: "เล็กน้อย" },
+              { word: "chew", highlight: "ew", emoji: "😋", meaning: "เคี้ยว" },
+              { word: "flew", highlight: "ew", emoji: "🦅", meaning: "บินแล้ว" },
+              { word: "drew", highlight: "ew", emoji: "🎨", meaning: "วาดแล้ว" },
+              { word: "grew", highlight: "ew", emoji: "🌱", meaning: "เติบโตแล้ว" },
+              { word: "stew", highlight: "ew", emoji: "🍲", meaning: "สตูว์" },
+              { word: "screw", highlight: "ew", emoji: "🔩", meaning: "สกรู" }
+            ]
+          },
+          {
+            sound: "y (long)", soundCue: "e", phonetic: "/i/ (อี/ไอ)",
+            tip: "y ท้ายคำสองพยางค์ออกเสียง อี (เช่น baby) คำสั้นออกเสียง ไอ (เช่น fly)",
+            words: [
+              { word: "baby", highlight: "y", emoji: "👶", meaning: "ทารก" },
+              { word: "happy", highlight: "y", emoji: "😊", meaning: "มีความสุข" },
+              { word: "puppy", highlight: "y", emoji: "🐶", meaning: "ลูกสุนัข" },
+              { word: "bunny", highlight: "y", emoji: "🐰", meaning: "กระต่ายน้อย" },
+              { word: "sunny", highlight: "y", emoji: "☀️", meaning: "แดดจ้า" },
+              { word: "candy", highlight: "y", emoji: "🍬", meaning: "ลูกกวาด" },
+              { word: "funny", highlight: "y", emoji: "😂", meaning: "ตลก" },
+              { word: "party", highlight: "y", emoji: "🎉", meaning: "งานปาร์ตี้" },
+              { word: "fly", highlight: "y", emoji: "🪰", meaning: "บิน / แมลงวัน" },
+              { word: "sky", highlight: "y", emoji: "🌤️", meaning: "ท้องฟ้า" },
+              { word: "cry", highlight: "y", emoji: "😢", meaning: "ร้องไห้" },
+              { word: "try", highlight: "y", emoji: "💪", meaning: "พยายาม" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        name: "สระประสม",
+        emoji: "🦄",
+        color: "#9B5DE5",
+        dark: "#7B3EC4",
+        bg: "#F4EEFF",
+        sounds: [
+          {
+            sound: "ai / ay", soundCue: "ay", phonetic: "/eɪ/ (เอ)",
+            tip: "สระคู่ ai และ ay ออกเสียง เอ เหมือนกัน",
+            words: [
+              { word: "rain", highlight: "ai", emoji: "🌧️", meaning: "ฝน" },
+              { word: "train", highlight: "ai", emoji: "🚂", meaning: "รถไฟ" },
+              { word: "play", highlight: "ay", emoji: "⚽", meaning: "เล่น" },
+              { word: "day", highlight: "ay", emoji: "🌞", meaning: "กลางวัน" },
+              { word: "snail", highlight: "ai", emoji: "🐌", meaning: "หอยทาก" },
+              { word: "tail", highlight: "ai", emoji: "🦊", meaning: "หาง" },
+              { word: "sail", highlight: "ai", emoji: "⛵", meaning: "แล่นเรือใบ" },
+              { word: "paint", highlight: "ai", emoji: "🎨", meaning: "ทาสี / ระบายสี" },
+              { word: "mail", highlight: "ai", emoji: "✉️", meaning: "จดหมาย" },
+              { word: "wait", highlight: "ai", emoji: "⏳", meaning: "รอคอย" },
+              { word: "hay", highlight: "ay", emoji: "🌾", meaning: "ฟางแห้ง" },
+              { word: "tray", highlight: "ay", emoji: "🍽️", meaning: "ถาด" }
+            ]
+          },
+          {
+            sound: "oa", soundCue: "oh", phonetic: "/oʊ/ (โอ)",
+            tip: "ตัว o นำหน้า a ออกเสียง โอ ยาว",
+            words: [
+              { word: "boat", highlight: "oa", emoji: "⛵", meaning: "เรือ" },
+              { word: "goat", highlight: "oa", emoji: "🐐", meaning: "แพะ" },
+              { word: "coat", highlight: "oa", emoji: "🧥", meaning: "เสื้อโค้ท" },
+              { word: "road", highlight: "oa", emoji: "🛣️", meaning: "ถนน" },
+              { word: "soap", highlight: "oa", emoji: "🧼", meaning: "สบู่" },
+              { word: "toad", highlight: "oa", emoji: "🐸", meaning: "คางคก" },
+              { word: "loaf", highlight: "oa", emoji: "🍞", meaning: "ขนมปังก้อน" },
+              { word: "float", highlight: "oa", emoji: "🛟", meaning: "ลอยน้ำ" },
+              { word: "toast", highlight: "oa", emoji: "🍞", meaning: "ขนมปังปิ้ง" },
+              { word: "goal", highlight: "oa", emoji: "🥅", meaning: "ประตู / เป้าหมาย" },
+              { word: "foam", highlight: "oa", emoji: "🫧", meaning: "ฟอง" },
+              { word: "oak", highlight: "oa", emoji: "🌳", meaning: "ต้นโอ๊ก" }
+            ]
+          },
+          {
+            sound: "oi / oy", soundCue: "oy", phonetic: "/ɔɪ/ (ออย)",
+            tip: "ออกเสียง ออย ชัดๆ",
+            words: [
+              { word: "coin", highlight: "oi", emoji: "🪙", meaning: "เหรียญ" },
+              { word: "oil", highlight: "oi", emoji: "🛢️", meaning: "น้ำมัน" },
+              { word: "boy", highlight: "oy", emoji: "👦", meaning: "เด็กผู้ชาย" },
+              { word: "toy", highlight: "oy", emoji: "🧸", meaning: "ของเล่น" },
+              { word: "boil", highlight: "oi", emoji: "♨️", meaning: "ต้มให้เดือด" },
+              { word: "soil", highlight: "oi", emoji: "🪴", meaning: "ดิน" },
+              { word: "point", highlight: "oi", emoji: "👉", meaning: "ชี้" },
+              { word: "join", highlight: "oi", emoji: "🤝", meaning: "เข้าร่วม" },
+              { word: "foil", highlight: "oi", emoji: "🧻", meaning: "แผ่นฟอยล์" },
+              { word: "joy", highlight: "oy", emoji: "😄", meaning: "ความสุข" },
+              { word: "soy", highlight: "oy", emoji: "🫘", meaning: "ถั่วเหลือง" },
+              { word: "enjoy", highlight: "oy", emoji: "🎉", meaning: "สนุกสนาน" }
+            ]
+          },
+          {
+            sound: "oo", soundCue: "ooh", phonetic: "/uː/ (อู)",
+            tip: "ทำปากจู๋ออกเสียง อู ยาวๆ",
+            words: [
+              { word: "moon", highlight: "oo", emoji: "🌙", meaning: "พระจันทร์" },
+              { word: "spoon", highlight: "oo", emoji: "🥄", meaning: "ช้อน" },
+              { word: "zoo", highlight: "oo", emoji: "🦁", meaning: "สวนสัตว์" },
+              { word: "boot", highlight: "oo", emoji: "🥾", meaning: "รองเท้าบูท" },
+              { word: "food", highlight: "oo", emoji: "🍔", meaning: "อาหาร" },
+              { word: "room", highlight: "oo", emoji: "🛋️", meaning: "ห้อง" },
+              { word: "broom", highlight: "oo", emoji: "🧹", meaning: "ไม้กวาด" },
+              { word: "pool", highlight: "oo", emoji: "🏊", meaning: "สระว่ายน้ำ" },
+              { word: "cool", highlight: "oo", emoji: "😎", meaning: "เย็นสบาย / เท่" },
+              { word: "school", highlight: "oo", emoji: "🏫", meaning: "โรงเรียน" },
+              { word: "tool", highlight: "oo", emoji: "🔧", meaning: "เครื่องมือ" },
+              { word: "roof", highlight: "oo", emoji: "🏠", meaning: "หลังคา" }
+            ]
+          },
+          {
+            sound: "oo (short)", soundCue: "uh", phonetic: "/ʊ/ (อุ)",
+            tip: "สระ oo เสียงสั้น ออกเสียง อุ สั้นๆ",
+            words: [
+              { word: "book", highlight: "oo", emoji: "📖", meaning: "หนังสือ" },
+              { word: "look", highlight: "oo", emoji: "👀", meaning: "มองดู" },
+              { word: "cook", highlight: "oo", emoji: "👩‍🍳", meaning: "ทำอาหาร" },
+              { word: "hook", highlight: "oo", emoji: "🪝", meaning: "ตะขอ" },
+              { word: "foot", highlight: "oo", emoji: "🦶", meaning: "เท้า" },
+              { word: "wood", highlight: "oo", emoji: "🪵", meaning: "ไม้" },
+              { word: "good", highlight: "oo", emoji: "👍", meaning: "ดี" },
+              { word: "hood", highlight: "oo", emoji: "🧥", meaning: "หมวกฮู้ด" },
+              { word: "stood", highlight: "oo", emoji: "🧍", meaning: "ยืนแล้ว" },
+              { word: "wool", highlight: "oo", emoji: "🧶", meaning: "ขนแกะ" },
+              { word: "cookie", highlight: "oo", emoji: "🍪", meaning: "คุกกี้" },
+              { word: "brook", highlight: "oo", emoji: "🏞️", meaning: "ลำธาร" }
+            ]
+          },
+          {
+            sound: "ou / ow", soundCue: "ow", phonetic: "/aʊ/ (เอา)",
+            tip: "อ้าปากกว้างแล้วหุบเป็น เอา",
+            words: [
+              { word: "cloud", highlight: "ou", emoji: "☁️", meaning: "ก้อนเมฆ" },
+              { word: "mouse", highlight: "ou", emoji: "🐭", meaning: "หนู" },
+              { word: "cow", highlight: "ow", emoji: "🐮", meaning: "วัว" },
+              { word: "owl", highlight: "ow", emoji: "🦉", meaning: "นกฮูก" },
+              { word: "house", highlight: "ou", emoji: "🏠", meaning: "บ้าน" },
+              { word: "mouth", highlight: "ou", emoji: "👄", meaning: "ปาก" },
+              { word: "round", highlight: "ou", emoji: "⭕", meaning: "กลม" },
+              { word: "sound", highlight: "ou", emoji: "🔊", meaning: "เสียง" },
+              { word: "out", highlight: "ou", emoji: "🚪", meaning: "ข้างนอก" },
+              { word: "crown", highlight: "ow", emoji: "👑", meaning: "มงกุฎ" },
+              { word: "clown", highlight: "ow", emoji: "🤡", meaning: "ตัวตลก" },
+              { word: "flower", highlight: "ow", emoji: "🌸", meaning: "ดอกไม้" }
+            ]
+          },
+          {
+            sound: "ow (long o)", soundCue: "oh", phonetic: "/oʊ/ (โอ)",
+            tip: "สระ ow ท้ายคำหลายคำออกเสียง โอ ยาวๆ",
+            words: [
+              { word: "snow", highlight: "ow", emoji: "❄️", meaning: "หิมะ" },
+              { word: "grow", highlight: "ow", emoji: "🌱", meaning: "เติบโต" },
+              { word: "show", highlight: "ow", emoji: "🎭", meaning: "แสดง" },
+              { word: "slow", highlight: "ow", emoji: "🐢", meaning: "ช้า" },
+              { word: "blow", highlight: "ow", emoji: "🌬️", meaning: "เป่า" },
+              { word: "flow", highlight: "ow", emoji: "🌊", meaning: "ไหล" },
+              { word: "glow", highlight: "ow", emoji: "✨", meaning: "เรืองแสง" },
+              { word: "throw", highlight: "ow", emoji: "⚾", meaning: "ขว้าง" },
+              { word: "yellow", highlight: "ow", emoji: "💛", meaning: "สีเหลือง" },
+              { word: "window", highlight: "ow", emoji: "🪟", meaning: "หน้าต่าง" },
+              { word: "pillow", highlight: "ow", emoji: "🛏️", meaning: "หมอน" },
+              { word: "rainbow", highlight: "ow", emoji: "🌈", meaning: "รุ้งกินน้ำ" }
+            ]
+          },
+          {
+            sound: "au / aw", soundCue: "aw", phonetic: "/ɔː/ (ออ)",
+            tip: "ทำปากกลมกว้าง ออกเสียง ออ ยาว",
+            words: [
+              { word: "sauce", highlight: "au", emoji: "🥫", meaning: "ซอส" },
+              { word: "pause", highlight: "au", emoji: "⏸️", meaning: "หยุดชั่วคราว" },
+              { word: "cause", highlight: "au", emoji: "💡", meaning: "สาเหตุ" },
+              { word: "fault", highlight: "au", emoji: "⚠️", meaning: "ความผิดพลาด" },
+              { word: "saw", highlight: "aw", emoji: "🪚", meaning: "เลื่อย / เห็นแล้ว" },
+              { word: "paw", highlight: "aw", emoji: "🐾", meaning: "อุ้งเท้าสัตว์" },
+              { word: "draw", highlight: "aw", emoji: "✏️", meaning: "วาดรูป" },
+              { word: "straw", highlight: "aw", emoji: "🥤", meaning: "หลอดดูด" },
+              { word: "claw", highlight: "aw", emoji: "🦀", meaning: "กรงเล็บ / ก้าม" },
+              { word: "yawn", highlight: "aw", emoji: "🥱", meaning: "หาว" },
+              { word: "dawn", highlight: "aw", emoji: "🌅", meaning: "รุ่งอรุณ" },
+              { word: "lawn", highlight: "aw", emoji: "🌿", meaning: "สนามหญ้า" }
+            ]
+          },
+          {
+            sound: "ea (short e)", soundCue: "eh", phonetic: "/e/ (เอะ)",
+            tip: "คำเหล่านี้ ea ออกเสียงสั้น เอะ",
+            words: [
+              { word: "bread", highlight: "ea", emoji: "🍞", meaning: "ขนมปัง" },
+              { word: "head", highlight: "ea", emoji: "🗣️", meaning: "ศีรษะ" },
+              { word: "dead", highlight: "ea", emoji: "🍂", meaning: "เหี่ยว / ตาย" },
+              { word: "thread", highlight: "ea", emoji: "🧵", meaning: "ด้าย" },
+              { word: "spread", highlight: "ea", emoji: "🧈", meaning: "ทา / แผ่" },
+              { word: "feather", highlight: "ea", emoji: "🪶", meaning: "ขนนก" },
+              { word: "weather", highlight: "ea", emoji: "⛅", meaning: "สภาพอากาศ" },
+              { word: "leather", highlight: "ea", emoji: "👜", meaning: "หนังสัตว์" },
+              { word: "heavy", highlight: "ea", emoji: "🏋️", meaning: "หนัก" },
+              { word: "ready", highlight: "ea", emoji: "🏁", meaning: "พร้อม" },
+              { word: "sweater", highlight: "ea", emoji: "🧥", meaning: "เสื้อกันหนาว" },
+              { word: "breakfast", highlight: "ea", emoji: "🍳", meaning: "อาหารเช้า" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        name: "เสียง R ควบคุม & พิเศษ",
+        emoji: "🦁",
+        color: "#F15BB5",
+        dark: "#C93990",
+        bg: "#FFEBF7",
+        sounds: [
+          {
+            sound: "ar", soundCue: "are", phonetic: "/ɑːr/ (อาร์)",
+            tip: "ออกเสียง อา แล้วม้วนลิ้นเบาๆ",
+            words: [
+              { word: "car", highlight: "ar", emoji: "🚗", meaning: "รถยนต์" },
+              { word: "star", highlight: "ar", emoji: "⭐", meaning: "ดาว" },
+              { word: "farm", highlight: "ar", emoji: "🚜", meaning: "ฟาร์ม" },
+              { word: "park", highlight: "ar", emoji: "🏞️", meaning: "สวนสาธารณะ" },
+              { word: "jar", highlight: "ar", emoji: "🫙", meaning: "ขวดโหล" },
+              { word: "barn", highlight: "ar", emoji: "🏚️", meaning: "โรงนา" },
+              { word: "shark", highlight: "ar", emoji: "🦈", meaning: "ฉลาม" },
+              { word: "scarf", highlight: "ar", emoji: "🧣", meaning: "ผ้าพันคอ" },
+              { word: "arm", highlight: "ar", emoji: "💪", meaning: "แขน" },
+              { word: "card", highlight: "ar", emoji: "🃏", meaning: "การ์ด / บัตร" },
+              { word: "yard", highlight: "ar", emoji: "🏡", meaning: "สนามหญ้า" },
+              { word: "dark", highlight: "ar", emoji: "🌑", meaning: "มืด" }
+            ]
+          },
+          {
+            sound: "or", soundCue: "or", phonetic: "/ɔːr/ (ออร์)",
+            tip: "ออกเสียง ออ แล้วม้วนลิ้นเบาๆ",
+            words: [
+              { word: "corn", highlight: "or", emoji: "🌽", meaning: "ข้าวโพด" },
+              { word: "fork", highlight: "or", emoji: "🍴", meaning: "ส้อม" },
+              { word: "horse", highlight: "or", emoji: "🐴", meaning: "ม้า" },
+              { word: "storm", highlight: "or", emoji: "⛈️", meaning: "พายุ" },
+              { word: "horn", highlight: "or", emoji: "📯", meaning: "แตร / เขา" },
+              { word: "born", highlight: "or", emoji: "👶", meaning: "เกิด" },
+              { word: "sport", highlight: "or", emoji: "⚽", meaning: "กีฬา" },
+              { word: "short", highlight: "or", emoji: "📏", meaning: "สั้น / เตี้ย" },
+              { word: "fort", highlight: "or", emoji: "🏰", meaning: "ป้อมปราการ" },
+              { word: "torch", highlight: "or", emoji: "🔦", meaning: "คบเพลิง / ไฟฉาย" },
+              { word: "thorn", highlight: "or", emoji: "🌹", meaning: "หนาม" },
+              { word: "stork", highlight: "or", emoji: "🦢", meaning: "นกกระสา" }
+            ]
+          },
+          {
+            sound: "ore / oor", soundCue: "or", phonetic: "/ɔːr/ (ออร์)",
+            tip: "สระ ore และ oor ออกเสียง ออร์ ยาว",
+            words: [
+              { word: "more", highlight: "ore", emoji: "➕", meaning: "มากขึ้น" },
+              { word: "core", highlight: "ore", emoji: "🍎", meaning: "แกนกลาง" },
+              { word: "store", highlight: "ore", emoji: "🏪", meaning: "ร้านค้า" },
+              { word: "shore", highlight: "ore", emoji: "🏖️", meaning: "ชายฝั่ง" },
+              { word: "snore", highlight: "ore", emoji: "😴", meaning: "กรน" },
+              { word: "score", highlight: "ore", emoji: "🎯", meaning: "คะแนน" },
+              { word: "door", highlight: "oor", emoji: "🚪", meaning: "ประตู" },
+              { word: "floor", highlight: "oor", emoji: "🪵", meaning: "พื้นห้อง" },
+              { word: "poor", highlight: "oor", emoji: "🥺", meaning: "น่าสงสาร / ยากจน" },
+              { word: "before", highlight: "ore", emoji: "⏮️", meaning: "ก่อนหน้า" },
+              { word: "explore", highlight: "ore", emoji: "🧭", meaning: "สำรวจ" },
+              { word: "ignore", highlight: "ore", emoji: "🙈", meaning: "เพิกเฉย" }
+            ]
+          },
+          {
+            sound: "er / ir / ur", soundCue: "err", phonetic: "/ɜːr/ (เออร์)",
+            tip: "ทั้ง er, ir, ur ออกเสียง เออร์ เหมือนกัน",
+            words: [
+              { word: "bird", highlight: "ir", emoji: "🐦", meaning: "นก" },
+              { word: "girl", highlight: "ir", emoji: "👧", meaning: "เด็กผู้หญิง" },
+              { word: "turtle", highlight: "ur", emoji: "🐢", meaning: "เต่า" },
+              { word: "tiger", highlight: "er", emoji: "🐯", meaning: "เสือ" },
+              { word: "shirt", highlight: "ir", emoji: "👕", meaning: "เสื้อเชิ้ต" },
+              { word: "skirt", highlight: "ir", emoji: "👗", meaning: "กระโปรง" },
+              { word: "circle", highlight: "ir", emoji: "⭕", meaning: "วงกลม" },
+              { word: "nurse", highlight: "ur", emoji: "👩‍⚕️", meaning: "พยาบาล" },
+              { word: "purse", highlight: "ur", emoji: "👛", meaning: "กระเป๋าถือ" },
+              { word: "surf", highlight: "ur", emoji: "🏄", meaning: "โต้คลื่น" },
+              { word: "flower", highlight: "er", emoji: "🌸", meaning: "ดอกไม้" },
+              { word: "sister", highlight: "er", emoji: "👧", meaning: "พี่สาว / น้องสาว" }
+            ]
+          },
+          {
+            sound: "air", soundCue: "air", phonetic: "/eər/ (แอร์)",
+            tip: "ออกเสียง แอ แล้วม้วนลิ้น แอร์",
+            words: [
+              { word: "air", highlight: "air", emoji: "💨", meaning: "อากาศ" },
+              { word: "hair", highlight: "air", emoji: "💇", meaning: "ผม" },
+              { word: "chair", highlight: "air", emoji: "🪑", meaning: "เก้าอี้" },
+              { word: "pair", highlight: "air", emoji: "👟", meaning: "คู่" },
+              { word: "fair", highlight: "air", emoji: "🎡", meaning: "งานวัด / ยุติธรรม" },
+              { word: "stair", highlight: "air", emoji: "🪜", meaning: "บันได" },
+              { word: "fairy", highlight: "air", emoji: "🧚", meaning: "นางฟ้า" },
+              { word: "repair", highlight: "air", emoji: "🔧", meaning: "ซ่อมแซม" },
+              { word: "dairy", highlight: "air", emoji: "🥛", meaning: "ผลิตภัณฑ์นม" },
+              { word: "airport", highlight: "air", emoji: "🛫", meaning: "สนามบิน" },
+              { word: "armchair", highlight: "air", emoji: "🛋️", meaning: "เก้าอี้นวม" },
+              { word: "haircut", highlight: "air", emoji: "✂️", meaning: "ตัดผม" }
+            ]
+          },
+          {
+            sound: "are", soundCue: "air", phonetic: "/eər/ (แอร์)",
+            tip: "ตัว are ท้ายคำออกเสียง แอร์ เหมือน air",
+            words: [
+              { word: "care", highlight: "are", emoji: "💖", meaning: "ดูแล / ห่วงใย" },
+              { word: "share", highlight: "are", emoji: "🤝", meaning: "แบ่งปัน" },
+              { word: "dare", highlight: "are", emoji: "🦁", meaning: "กล้าหาญ" },
+              { word: "rare", highlight: "are", emoji: "💎", meaning: "หายาก" },
+              { word: "bare", highlight: "are", emoji: "🦶", meaning: "เปลือยเปล่า" },
+              { word: "square", highlight: "are", emoji: "🟦", meaning: "สี่เหลี่ยมจัตุรัส" },
+              { word: "stare", highlight: "are", emoji: "👀", meaning: "จ้องมอง" },
+              { word: "scare", highlight: "are", emoji: "👻", meaning: "ทำให้ตกใจ" },
+              { word: "glare", highlight: "are", emoji: "☀️", meaning: "แสงจ้า" },
+              { word: "spare", highlight: "are", emoji: "🛞", meaning: "สำรอง" },
+              { word: "hare", highlight: "are", emoji: "🐇", meaning: "กระต่ายป่า" },
+              { word: "mare", highlight: "are", emoji: "🐴", meaning: "ม้าตัวเมีย" }
+            ]
+          },
+          {
+            sound: "ear", soundCue: "ear", phonetic: "/ɪər/ (เอียร์)",
+            tip: "ออกเสียง อี-เออร์ ต่อกันเร็วๆ",
+            words: [
+              { word: "ear", highlight: "ear", emoji: "👂", meaning: "หู" },
+              { word: "hear", highlight: "ear", emoji: "🎧", meaning: "ได้ยิน" },
+              { word: "near", highlight: "ear", emoji: "📍", meaning: "ใกล้" },
+              { word: "dear", highlight: "ear", emoji: "🦌", meaning: "กวาง / ที่รัก" },
+              { word: "fear", highlight: "ear", emoji: "😨", meaning: "กลัว" },
+              { word: "tear", highlight: "ear", emoji: "💧", meaning: "น้ำตา" },
+              { word: "year", highlight: "ear", emoji: "📅", meaning: "ปี" },
+              { word: "clear", highlight: "ear", emoji: "💎", meaning: "ใส / ชัดเจน" },
+              { word: "gear", highlight: "ear", emoji: "⚙️", meaning: "ฟันเฟือง" },
+              { word: "beard", highlight: "ear", emoji: "🧔", meaning: "เครา" },
+              { word: "spear", highlight: "ear", emoji: "🔱", meaning: "หอก" },
+              { word: "appear", highlight: "ear", emoji: "✨", meaning: "ปรากฏตัว" }
+            ]
+          },
+          {
+            sound: "tion / sion", soundCue: "shun", phonetic: "/ʃən/ (เชิน)",
+            tip: "ลงท้าย tion หรือ sion ออกเสียง เชิน",
+            words: [
+              { word: "action", highlight: "tion", emoji: "🎬", meaning: "การกระทำ" },
+              { word: "station", highlight: "tion", emoji: "🚉", meaning: "สถานี" },
+              { word: "nation", highlight: "tion", emoji: "🏳️", meaning: "ประเทศชาติ" },
+              { word: "lotion", highlight: "tion", emoji: "🧴", meaning: "โลชั่น" },
+              { word: "potion", highlight: "tion", emoji: "🧪", meaning: "น้ำยาวิเศษ" },
+              { word: "motion", highlight: "tion", emoji: "🏃", meaning: "การเคลื่อนไหว" },
+              { word: "option", highlight: "tion", emoji: "☑️", meaning: "ตัวเลือก" },
+              { word: "question", highlight: "tion", emoji: "❓", meaning: "คำถาม" },
+              { word: "mansion", highlight: "sion", emoji: "🏰", meaning: "คฤหาสน์" },
+              { word: "mission", highlight: "sion", emoji: "🚀", meaning: "ภารกิจ" },
+              { word: "session", highlight: "sion", emoji: "🕒", meaning: "ช่วงเวลา" },
+              { word: "vision", highlight: "sion", emoji: "👁️", meaning: "การมองเห็น" }
+            ]
+          },
+          {
+            sound: "kn / wr", soundCue: "nuh", phonetic: "/n/, /r/ (นึ, รึ)",
+            tip: "ตัว k หน้า n และ w หน้า r ไม่ออกเสียง (Silent Letters)",
+            words: [
+              { word: "knee", highlight: "kn", emoji: "🦵", meaning: "หัวเข่า" },
+              { word: "knife", highlight: "kn", emoji: "🔪", meaning: "มีด" },
+              { word: "knock", highlight: "kn", emoji: "🚪", meaning: "เคาะประตู" },
+              { word: "knot", highlight: "kn", emoji: "🪢", meaning: "ปมเชือก" },
+              { word: "know", highlight: "kn", emoji: "🧠", meaning: "รู้" },
+              { word: "knight", highlight: "kn", emoji: "🛡️", meaning: "อัศวิน" },
+              { word: "knit", highlight: "kn", emoji: "🧶", meaning: "ถักไหมพรม" },
+              { word: "write", highlight: "wr", emoji: "✍️", meaning: "เขียน" },
+              { word: "wrap", highlight: "wr", emoji: "🎁", meaning: "ห่อ" },
+              { word: "wrist", highlight: "wr", emoji: "⌚", meaning: "ข้อมือ" },
+              { word: "wrong", highlight: "wr", emoji: "❌", meaning: "ผิด" },
+              { word: "wreck", highlight: "wr", emoji: "🚢", meaning: "ซากปรักหักพัง" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const WORD_PHONICS = {
+      "apple": { ipa: "/ˈæp.əl/", read: "แอ็พ-เพิล" }, "ant": { ipa: "/ænt/", read: "แอนท์" },
+      "alligator": { ipa: "/ˈæl.ɪ.ɡeɪ.tər/", read: "แอล-ลิ-เก-เทอร์" }, "axe": { ipa: "/æks/", read: "แอ็กซ์" },
+      "ball": { ipa: "/bɔːl/", read: "บอล" }, "bear": { ipa: "/beər/", read: "แบร์" },
+      "bus": { ipa: "/bʌs/", read: "บัส" }, "banana": { ipa: "/bəˈnɑː.nə/", read: "บะ-นา-นะ" },
+      "cat": { ipa: "/kæt/", read: "แคท" }, "car": { ipa: "/kɑːr/", read: "คาร์" },
+      "cake": { ipa: "/keɪk/", read: "เค้ก" }, "cow": { ipa: "/kaʊ/", read: "คาว" },
+      "dog": { ipa: "/dɒɡ/", read: "ด็อก" }, "duck": { ipa: "/dʌk/", read: "ดั๊ก" },
+      "drum": { ipa: "/drʌm/", read: "ดรัม" }, "door": { ipa: "/dɔːr/", read: "ดอร์" },
+      "egg": { ipa: "/eɡ/", read: "เอ็ก" }, "elephant": { ipa: "/ˈel.ɪ.fənt/", read: "เอล-ลิ-เฟินท์" },
+      "elf": { ipa: "/elf/", read: "เอลฟ์" }, "elbow": { ipa: "/ˈel.boʊ/", read: "เอล-โบ" },
+      "fish": { ipa: "/fɪʃ/", read: "ฟิช" }, "frog": { ipa: "/frɒɡ/", read: "ฟร็อก" },
+      "fan": { ipa: "/fæn/", read: "แฟน" }, "fox": { ipa: "/fɒks/", read: "ฟ็อกซ์" },
+      "goat": { ipa: "/ɡoʊt/", read: "โกท" }, "grape": { ipa: "/ɡreɪp/", read: "เกรพ" },
+      "girl": { ipa: "/ɡɜːrl/", read: "เกิร์ล" }, "gift": { ipa: "/ɡɪft/", read: "กิฟท์" },
+      "hat": { ipa: "/hæt/", read: "แฮท" }, "horse": { ipa: "/hɔːrs/", read: "ฮอร์ส" },
+      "house": { ipa: "/haʊs/", read: "เฮาส์" }, "hand": { ipa: "/hænd/", read: "แฮนด์" },
+      "igloo": { ipa: "/ˈɪɡ.luː/", read: "อิก-ลู" }, "ink": { ipa: "/ɪŋk/", read: "อิ๊งค์" },
+      "insect": { ipa: "/ˈɪn.sekt/", read: "อิน-เซ็คท์" }, "iguana": { ipa: "/ɪˈɡwɑː.nə/", read: "อิ-กวา-นะ" },
+      "jam": { ipa: "/dʒæm/", read: "แจม" }, "jet": { ipa: "/dʒet/", read: "เจ็ท" },
+      "juice": { ipa: "/dʒuːs/", read: "จูซ" }, "jelly": { ipa: "/ˈdʒel.i/", read: "เจล-ลี" },
+      "kite": { ipa: "/kaɪt/", read: "ไคท์" }, "king": { ipa: "/kɪŋ/", read: "คิง" },
+      "key": { ipa: "/kiː/", read: "คีย์" }, "kangaroo": { ipa: "/ˌkæŋ.ɡəˈruː/", read: "แคง-กะ-รู" },
+      "lion": { ipa: "/ˈlaɪ.ən/", read: "ไล-เอิน" }, "lemon": { ipa: "/ˈlem.ən/", read: "เลม-เมิน" },
+      "leaf": { ipa: "/liːf/", read: "ลีฟ" }, "lamp": { ipa: "/læmp/", read: "แลมป์" },
+      "moon": { ipa: "/muːn/", read: "มูน" }, "monkey": { ipa: "/ˈmʌŋ.ki/", read: "มัง-คี" },
+      "milk": { ipa: "/mɪlk/", read: "มิลค์" }, "mouse": { ipa: "/maʊs/", read: "เมาส์" },
+      "nest": { ipa: "/nest/", read: "เนสท์" }, "nose": { ipa: "/noʊz/", read: "โนส" },
+      "nut": { ipa: "/nʌt/", read: "นัท" }, "net": { ipa: "/net/", read: "เน็ท" },
+      "octopus": { ipa: "/ˈɒk.tə.pəs/", read: "อ็อค-ทะ-เพิส" }, "orange": { ipa: "/ˈɒr.ɪndʒ/", read: "ออ-เรินจ์" },
+      "owl": { ipa: "/aʊl/", read: "อาวล์" }, "ox": { ipa: "/ɒks/", read: "อ็อกซ์" },
+      "pig": { ipa: "/pɪɡ/", read: "พิก" }, "pen": { ipa: "/pen/", read: "เพ็น" },
+      "pizza": { ipa: "/ˈpiːt.sə/", read: "พีท-ซะ" }, "panda": { ipa: "/ˈpæn.də/", read: "แพน-ดะ" },
+      "queen": { ipa: "/kwiːn/", read: "ควีน" }, "quilt": { ipa: "/kwɪlt/", read: "ควิลท์" },
+      "question": { ipa: "/ˈkwes.tʃən/", read: "เควส-เชิน" }, "quiet": { ipa: "/ˈkwaɪ.ət/", read: "ไคว-เอิท" },
+      "rabbit": { ipa: "/ˈræb.ɪt/", read: "แรบ-บิท" }, "rain": { ipa: "/reɪn/", read: "เรน" },
+      "robot": { ipa: "/ˈroʊ.bɒt/", read: "โร-บ็อท" }, "rose": { ipa: "/roʊz/", read: "โรส" },
+      "sun": { ipa: "/sʌn/", read: "ซัน" }, "snake": { ipa: "/sneɪk/", read: "สเนค" },
+      "sock": { ipa: "/sɒk/", read: "ซ็อค" }, "star": { ipa: "/stɑːr/", read: "สตาร์" },
+      "tiger": { ipa: "/ˈtaɪ.ɡər/", read: "ไท-เกอร์" }, "tree": { ipa: "/triː/", read: "ทรี" },
+      "tent": { ipa: "/tent/", read: "เท็นท์" }, "train": { ipa: "/treɪn/", read: "เทรน" },
+      "umbrella": { ipa: "/ʌmˈbrel.ə/", read: "อัม-เบรล-ละ" }, "up": { ipa: "/ʌp/", read: "อัพ" },
+      "uncle": { ipa: "/ˈʌŋ.kəl/", read: "อัง-เคิล" }, "under": { ipa: "/ˈʌn.dər/", read: "อัน-เดอร์" },
+      "van": { ipa: "/væn/", read: "แวน" }, "violin": { ipa: "/ˌvaɪ.əˈlɪn/", read: "ไว-อะ-ลิน" },
+      "vase": { ipa: "/veɪs/", read: "เวส" }, "vest": { ipa: "/vest/", read: "เวสท์" },
+      "whale": { ipa: "/weɪl/", read: "เวล" }, "watch": { ipa: "/wɒtʃ/", read: "ว็อทช์" },
+      "water": { ipa: "/ˈwɔː.tər/", read: "วอ-เทอร์" }, "wolf": { ipa: "/wʊlf/", read: "วูล์ฟ" },
+      "box": { ipa: "/bɒks/", read: "บ็อกซ์" }, "six": { ipa: "/sɪks/", read: "ซิกซ์" },
+      "x-ray": { ipa: "/ˈeks.reɪ/", read: "เอ็กซ์-เรย์" }, "yo-yo": { ipa: "/ˈjoʊ.joʊ/", read: "โย-โย" },
+      "yellow": { ipa: "/ˈjel.oʊ/", read: "เยล-โล" }, "yak": { ipa: "/jæk/", read: "แย็ค" },
+      "yogurt": { ipa: "/ˈjoʊ.ɡərt/", read: "โย-เกิร์ท" }, "zebra": { ipa: "/ˈziː.brə/", read: "ซี-บระ" },
+      "zoo": { ipa: "/zuː/", read: "ซู" }, "zero": { ipa: "/ˈzɪə.roʊ/", read: "ซี-โร" },
+      "zipper": { ipa: "/ˈzɪp.ər/", read: "ซิพ-เพอร์" },
+      "bat": { ipa: "/bæt/", read: "แบท" }, "rat": { ipa: "/ræt/", read: "แรท" },
+      "mat": { ipa: "/mæt/", read: "แมท" }, "sat": { ipa: "/sæt/", read: "แซท" },
+      "pat": { ipa: "/pæt/", read: "แพท" }, "fat": { ipa: "/fæt/", read: "แฟท" },
+      "chat": { ipa: "/tʃæt/", read: "แชท" }, "flat": { ipa: "/flæt/", read: "แฟลท" },
+      "that": { ipa: "/ðæt/", read: "แดท" }, "vat": { ipa: "/væt/", read: "แวท" },
+      "can": { ipa: "/kæn/", read: "แคน" }, "man": { ipa: "/mæn/", read: "แมน" },
+      "pan": { ipa: "/pæn/", read: "แพน" }, "ran": { ipa: "/ræn/", read: "แรน" },
+      "tan": { ipa: "/tæn/", read: "แทน" }, "plan": { ipa: "/plæn/", read: "แพลน" },
+      "scan": { ipa: "/skæn/", read: "สแกน" }, "bran": { ipa: "/bræn/", read: "แบรน" },
+      "clan": { ipa: "/klæn/", read: "แคลน" }, "span": { ipa: "/spæn/", read: "สแปน" },
+      "cap": { ipa: "/kæp/", read: "แคพ" }, "map": { ipa: "/mæp/", read: "แมพ" },
+      "nap": { ipa: "/næp/", read: "แนพ" }, "tap": { ipa: "/tæp/", read: "แทพ" },
+      "lap": { ipa: "/læp/", read: "แลพ" }, "clap": { ipa: "/klæp/", read: "แคลพ" },
+      "slap": { ipa: "/slæp/", read: "สแลพ" }, "snap": { ipa: "/snæp/", read: "สแนพ" },
+      "trap": { ipa: "/træp/", read: "แทรพ" }, "flap": { ipa: "/flæp/", read: "แฟลพ" },
+      "gap": { ipa: "/ɡæp/", read: "แกพ" }, "wrap": { ipa: "/ræp/", read: "แรพ" },
+      "hen": { ipa: "/hen/", read: "เฮ็น" }, "ten": { ipa: "/ten/", read: "เท็น" },
+      "men": { ipa: "/men/", read: "เม็น" }, "den": { ipa: "/den/", read: "เด็น" },
+      "zen": { ipa: "/zen/", read: "เซ็น" }, "yen": { ipa: "/jen/", read: "เย็น" },
+      "then": { ipa: "/ðen/", read: "เด็น" }, "when": { ipa: "/wen/", read: "เว็น" },
+      "glen": { ipa: "/ɡlen/", read: "เกล็น" }, "wren": { ipa: "/ren/", read: "เร็น" },
+      "open": { ipa: "/ˈoʊ.pən/", read: "โอ-เพิน" },
+      "bed": { ipa: "/bed/", read: "เบ็ด" }, "red": { ipa: "/red/", read: "เร็ด" },
+      "fed": { ipa: "/fed/", read: "เฟ็ด" }, "led": { ipa: "/led/", read: "เล็ด" },
+      "wed": { ipa: "/wed/", read: "เว็ด" }, "shed": { ipa: "/ʃed/", read: "เช็ด" },
+      "sled": { ipa: "/sled/", read: "สเล็ด" }, "fled": { ipa: "/fled/", read: "เฟล็ด" },
+      "bred": { ipa: "/bred/", read: "เบร็ด" }, "shred": { ipa: "/ʃred/", read: "เชร็ด" },
+      "tread": { ipa: "/tred/", read: "เทร็ด" }, "spread": { ipa: "/spred/", read: "สเปร็ด" },
+      "big": { ipa: "/bɪɡ/", read: "บิก" }, "dig": { ipa: "/dɪɡ/", read: "ดิก" },
+      "wig": { ipa: "/wɪɡ/", read: "วิก" }, "fig": { ipa: "/fɪɡ/", read: "ฟิก" },
+      "rig": { ipa: "/rɪɡ/", read: "ริก" }, "jig": { ipa: "/dʒɪɡ/", read: "จิก" },
+      "twig": { ipa: "/twɪɡ/", read: "ทวิก" }, "gig": { ipa: "/ɡɪɡ/", read: "กิก" },
+      "brig": { ipa: "/brɪɡ/", read: "บริก" }, "swig": { ipa: "/swɪɡ/", read: "สวิก" },
+      "zig": { ipa: "/zɪɡ/", read: "ซิก" },
+      "bin": { ipa: "/bɪn/", read: "บิน" }, "fin": { ipa: "/fɪn/", read: "ฟิน" },
+      "pin": { ipa: "/pɪn/", read: "พิน" }, "tin": { ipa: "/tɪn/", read: "ทิน" },
+      "win": { ipa: "/wɪn/", read: "วิน" }, "chin": { ipa: "/tʃɪn/", read: "ชิน" },
+      "grin": { ipa: "/ɡrɪn/", read: "กริน" }, "shin": { ipa: "/ʃɪn/", read: "ชิน" },
+      "skin": { ipa: "/skɪn/", read: "สกิน" }, "spin": { ipa: "/spɪn/", read: "สปิน" },
+      "thin": { ipa: "/θɪn/", read: "ธิน" }, "twin": { ipa: "/twɪn/", read: "ทวิน" },
+      "hop": { ipa: "/hɒp/", read: "ฮ็อพ" }, "mop": { ipa: "/mɒp/", read: "ม็อพ" },
+      "top": { ipa: "/tɒp/", read: "ท็อพ" }, "pop": { ipa: "/pɒp/", read: "พ็อพ" },
+      "cop": { ipa: "/kɒp/", read: "ค็อพ" }, "shop": { ipa: "/ʃɒp/", read: "ช็อพ" },
+      "drop": { ipa: "/drɒp/", read: "ดร็อพ" }, "crop": { ipa: "/krɒp/", read: "คร็อพ" },
+      "flop": { ipa: "/flɒp/", read: "ฟล็อพ" }, "chop": { ipa: "/tʃɒp/", read: "ช็อพ" },
+      "plop": { ipa: "/plɒp/", read: "พล็อพ" },
+      "cot": { ipa: "/kɒt/", read: "ค็อท" }, "dot": { ipa: "/dɒt/", read: "ด็อท" },
+      "hot": { ipa: "/hɒt/", read: "ฮ็อท" }, "pot": { ipa: "/pɒt/", read: "พ็อท" },
+      "lot": { ipa: "/lɒt/", read: "ล็อท" }, "not": { ipa: "/nɒt/", read: "น็อท" },
+      "got": { ipa: "/ɡɒt/", read: "ก็อท" }, "jot": { ipa: "/dʒɒt/", read: "จ็อท" },
+      "knot": { ipa: "/nɒt/", read: "น็อท" }, "plot": { ipa: "/plɒt/", read: "พล็อท" },
+      "shot": { ipa: "/ʃɒt/", read: "ช็อท" }, "spot": { ipa: "/spɒt/", read: "สป็อท" },
+      "bug": { ipa: "/bʌɡ/", read: "บั๊ก" }, "hug": { ipa: "/hʌɡ/", read: "ฮั๊ก" },
+      "mug": { ipa: "/mʌɡ/", read: "มั๊ก" }, "rug": { ipa: "/rʌɡ/", read: "รั๊ก" },
+      "jug": { ipa: "/dʒʌɡ/", read: "จั๊ก" }, "tug": { ipa: "/tʌɡ/", read: "ทั๊ก" },
+      "dug": { ipa: "/dʌɡ/", read: "ดั๊ก" }, "pug": { ipa: "/pʌɡ/", read: "พั๊ก" },
+      "plug": { ipa: "/plʌɡ/", read: "พลั๊ก" }, "slug": { ipa: "/slʌɡ/", read: "สลั๊ก" },
+      "snug": { ipa: "/snʌɡ/", read: "สนั๊ก" }, "shrug": { ipa: "/ʃrʌɡ/", read: "ชรั๊ก" },
+      "ship": { ipa: "/ʃɪp/", read: "ชิพ" }, "shoe": { ipa: "/ʃuː/", read: "ชู" },
+      "sheep": { ipa: "/ʃiːp/", read: "ชีพ" }, "shark": { ipa: "/ʃɑːrk/", read: "ชาร์ค" },
+      "shell": { ipa: "/ʃel/", read: "เชล" }, "shirt": { ipa: "/ʃɜːrt/", read: "เชิร์ท" },
+      "brush": { ipa: "/brʌʃ/", read: "บรัช" }, "wash": { ipa: "/wɒʃ/", read: "ว็อช" },
+      "dish": { ipa: "/dɪʃ/", read: "ดิช" }, "wish": { ipa: "/wɪʃ/", read: "วิช" },
+      "chair": { ipa: "/tʃeər/", read: "แชร์" }, "cheese": { ipa: "/tʃiːz/", read: "ชีส" },
+      "chick": { ipa: "/tʃɪk/", read: "ชิค" }, "cherry": { ipa: "/ˈtʃer.i/", read: "เชอ-รี" },
+      "chip": { ipa: "/tʃɪp/", read: "ชิพ" }, "chest": { ipa: "/tʃest/", read: "เชสท์" },
+      "lunch": { ipa: "/lʌntʃ/", read: "ลันช์" }, "bench": { ipa: "/bentʃ/", read: "เบ็นช์" },
+      "beach": { ipa: "/biːtʃ/", read: "บีช" },
+      "three": { ipa: "/θriː/", read: "ธรี" }, "thumb": { ipa: "/θʌm/", read: "ธัม" },
+      "bath": { ipa: "/bɑːθ/", read: "บาท" }, "teeth": { ipa: "/tiːθ/", read: "ทีธ" },
+      "think": { ipa: "/θɪŋk/", read: "ธิ๊งค์" }, "thank": { ipa: "/θæŋk/", read: "แธ๊งค์" },
+      "thick": { ipa: "/θɪk/", read: "ธิค" }, "thorn": { ipa: "/θɔːrn/", read: "ธอร์น" },
+      "cloth": { ipa: "/klɒθ/", read: "คล็อธ" }, "moth": { ipa: "/mɒθ/", read: "ม็อธ" },
+      "path": { ipa: "/pɑːθ/", read: "พาท" },
+      "wheel": { ipa: "/wiːl/", read: "วีล" }, "white": { ipa: "/waɪt/", read: "ไวท์" },
+      "where": { ipa: "/weər/", read: "แวร์" }, "what": { ipa: "/wɒt/", read: "ว็อท" },
+      "why": { ipa: "/waɪ/", read: "วาย" }, "whip": { ipa: "/wɪp/", read: "วิพ" },
+      "whisk": { ipa: "/wɪsk/", read: "วิสค์" }, "whisper": { ipa: "/ˈwɪs.pər/", read: "วิส-เพอร์" },
+      "whistle": { ipa: "/ˈwɪs.əl/", read: "วิส-เซิล" }, "wheat": { ipa: "/wiːt/", read: "วีท" },
+      "phone": { ipa: "/foʊn/", read: "โฟน" }, "photo": { ipa: "/ˈfoʊ.toʊ/", read: "โฟ-โท" },
+      "dolphin": { ipa: "/ˈdɒl.fɪn/", read: "ดอล-ฟิน" }, "alphabet": { ipa: "/ˈæl.fə.bet/", read: "แอล-ฟะ-เบ็ท" },
+      "graph": { ipa: "/ɡrɑːf/", read: "กราฟ" }, "trophy": { ipa: "/ˈtroʊ.fi/", read: "โทร-ฟี" },
+      "sphere": { ipa: "/sfɪər/", read: "สเฟียร์" }, "nephew": { ipa: "/ˈnef.juː/", read: "เนฟ-ฟิว" },
+      "orphan": { ipa: "/ˈɔːr.fən/", read: "ออร์-เฟิน" }, "phantom": { ipa: "/ˈfæn.təm/", read: "แฟน-ทัม" },
+      "phrase": { ipa: "/freɪz/", read: "เฟรส" },
+      "blue": { ipa: "/bluː/", read: "บลู" }, "black": { ipa: "/blæk/", read: "แบล็ค" },
+      "block": { ipa: "/blɒk/", read: "บล็อค" }, "blow": { ipa: "/bloʊ/", read: "โบลว์" },
+      "blink": { ipa: "/blɪŋk/", read: "บลิ๊งค์" }, "blanket": { ipa: "/ˈblæŋ.kɪt/", read: "แบลง-คิท" },
+      "blade": { ipa: "/bleɪd/", read: "เบลด" }, "bloom": { ipa: "/bluːm/", read: "บลูม" },
+      "blush": { ipa: "/blʌʃ/", read: "บลัช" }, "blend": { ipa: "/blend/", read: "เบล็นด์" },
+      "blast": { ipa: "/blɑːst/", read: "บลาสท์" }, "blaze": { ipa: "/bleɪz/", read: "เบลส" },
+      "clock": { ipa: "/klɒk/", read: "คล็อค" }, "cloud": { ipa: "/klaʊd/", read: "คลาวด์" },
+      "clown": { ipa: "/klaʊn/", read: "คลาวน์" }, "clean": { ipa: "/kliːn/", read: "คลีน" },
+      "climb": { ipa: "/klaɪm/", read: "ไคลม์" }, "close": { ipa: "/kloʊz/", read: "โคลส" },
+      "clip": { ipa: "/klɪp/", read: "คลิป" }, "class": { ipa: "/klɑːs/", read: "คลาส" },
+      "clay": { ipa: "/kleɪ/", read: "เคลย์" }, "cliff": { ipa: "/klɪf/", read: "คลิฟฟ์" },
+      "club": { ipa: "/klʌb/", read: "คลับ" },
+      "fruit": { ipa: "/fruːt/", read: "ฟรุท" }, "friend": { ipa: "/frend/", read: "เฟร็นด์" },
+      "fry": { ipa: "/fraɪ/", read: "ฟราย" }, "free": { ipa: "/friː/", read: "ฟรี" },
+      "fresh": { ipa: "/freʃ/", read: "เฟรช" }, "front": { ipa: "/frʌnt/", read: "ฟรันท์" },
+      "frost": { ipa: "/frɒst/", read: "ฟรอสท์" }, "frame": { ipa: "/freɪm/", read: "เฟรม" },
+      "freeze": { ipa: "/friːz/", read: "ฟรีซ" }, "friday": { ipa: "/ˈfraɪ.deɪ/", read: "ฟราย-เดย์" },
+      "frown": { ipa: "/fraʊn/", read: "ฟราวน์" },
+      "spoon": { ipa: "/spuːn/", read: "สปูน" }, "spider": { ipa: "/ˈspaɪ.dər/", read: "สไป-เดอร์" },
+      "sport": { ipa: "/spɔːrt/", read: "สปอร์ท" }, "space": { ipa: "/speɪs/", read: "สเปซ" },
+      "speak": { ipa: "/spiːk/", read: "สปีค" }, "spell": { ipa: "/spel/", read: "สเปล" },
+      "speed": { ipa: "/spiːd/", read: "สปีด" }, "spill": { ipa: "/spɪl/", read: "สปิล" },
+      "splash": { ipa: "/splæʃ/", read: "สแปลช" }, "spring": { ipa: "/sprɪŋ/", read: "สปริง" },
+      "stop": { ipa: "/stɒp/", read: "สต็อพ" }, "step": { ipa: "/step/", read: "สเท็พ" },
+      "stem": { ipa: "/stem/", read: "สเท็ม" }, "stick": { ipa: "/stɪk/", read: "สทิค" },
+      "stone": { ipa: "/stoʊn/", read: "สโตน" }, "stand": { ipa: "/stænd/", read: "สแตนด์" },
+      "stamp": { ipa: "/stæmp/", read: "สแตมป์" }, "fast": { ipa: "/fɑːst/", read: "ฟาสท์" },
+      "list": { ipa: "/lɪst/", read: "ลิสท์" }, "best": { ipa: "/best/", read: "เบสท์" },
+      "make": { ipa: "/meɪk/", read: "เมค" }, "lake": { ipa: "/leɪk/", read: "เลค" },
+      "bake": { ipa: "/beɪk/", read: "เบค" }, "gate": { ipa: "/ɡeɪt/", read: "เกท" },
+      "late": { ipa: "/leɪt/", read: "เลท" }, "name": { ipa: "/neɪm/", read: "เนม" },
+      "game": { ipa: "/ɡeɪm/", read: "เกม" }, "tape": { ipa: "/teɪp/", read: "เทป" },
+      "wave": { ipa: "/weɪv/", read: "เวฟ" }, "plane": { ipa: "/pleɪn/", read: "เพลน" },
+      "bike": { ipa: "/baɪk/", read: "ไบค์" }, "five": { ipa: "/faɪv/", read: "ไฟฟ์" },
+      "nine": { ipa: "/naɪn/", read: "ไนน์" }, "bite": { ipa: "/baɪt/", read: "ไบท์" },
+      "hide": { ipa: "/haɪd/", read: "ไฮด์" }, "ride": { ipa: "/raɪd/", read: "ไรด์" },
+      "slide": { ipa: "/slaɪd/", read: "สไลด์" }, "smile": { ipa: "/smaɪl/", read: "สไมล์" },
+      "time": { ipa: "/taɪm/", read: "ไทม์" }, "pine": { ipa: "/paɪn/", read: "ไพน์" },
+      "lime": { ipa: "/laɪm/", read: "ไลม์" },
+      "bone": { ipa: "/boʊn/", read: "โบน" }, "home": { ipa: "/hoʊm/", read: "โฮม" },
+      "cone": { ipa: "/koʊn/", read: "โคน" }, "rope": { ipa: "/roʊp/", read: "โรพ" },
+      "hope": { ipa: "/hoʊp/", read: "โฮพ" }, "note": { ipa: "/noʊt/", read: "โน้ท" },
+      "globe": { ipa: "/ɡloʊb/", read: "โกลบ" }, "smoke": { ipa: "/smoʊk/", read: "สโมค" },
+      "mole": { ipa: "/moʊl/", read: "โมล" },
+      "cube": { ipa: "/kjuːb/", read: "คิวบ์" }, "tube": { ipa: "/tjuːb/", read: "ทิวบ์" },
+      "cute": { ipa: "/kjuːt/", read: "คิวท์" }, "mule": { ipa: "/mjuːl/", read: "มิวล์" },
+      "flute": { ipa: "/fluːt/", read: "ฟลูท" }, "june": { ipa: "/dʒuːn/", read: "จูน" },
+      "tune": { ipa: "/tjuːn/", read: "ทูน" }, "rule": { ipa: "/ruːl/", read: "รูล" },
+      "huge": { ipa: "/hjuːdʒ/", read: "ฮิวจ์" }, "fuse": { ipa: "/fjuːz/", read: "ฟิวส์" },
+      "duke": { ipa: "/djuːk/", read: "ดิวค์" }, "prune": { ipa: "/pruːn/", read: "พรูน" },
+      "bee": { ipa: "/biː/", read: "บี" }, "feet": { ipa: "/fiːt/", read: "ฟีท" },
+      "green": { ipa: "/ɡriːn/", read: "กรีน" }, "see": { ipa: "/siː/", read: "ซี" },
+      "sleep": { ipa: "/sliːp/", read: "สลีพ" }, "sweet": { ipa: "/swiːt/", read: "สวีท" },
+      "eat": { ipa: "/iːt/", read: "อีท" }, "sea": { ipa: "/siː/", read: "ซี" },
+      "tea": { ipa: "/tiː/", read: "ที" }, "read": { ipa: "/riːd/", read: "รีด" },
+      "peach": { ipa: "/piːtʃ/", read: "พีช" }, "dream": { ipa: "/driːm/", read: "ดรีม" },
+      "cream": { ipa: "/kriːm/", read: "ครีม" }, "seat": { ipa: "/siːt/", read: "ซีท" },
+      "team": { ipa: "/tiːm/", read: "ทีม" },
+      "pie": { ipa: "/paɪ/", read: "พาย" }, "tie": { ipa: "/taɪ/", read: "ไท" },
+      "lie": { ipa: "/laɪ/", read: "ไล" }, "high": { ipa: "/haɪ/", read: "ไฮ" },
+      "night": { ipa: "/naɪt/", read: "ไนท์" }, "light": { ipa: "/laɪt/", read: "ไลท์" },
+      "right": { ipa: "/raɪt/", read: "ไรท์" }, "bright": { ipa: "/braɪt/", read: "ไบรท์" },
+      "sight": { ipa: "/saɪt/", read: "ไซท์" }, "flight": { ipa: "/flaɪt/", read: "ไฟลท์" },
+      "knight": { ipa: "/naɪt/", read: "ไนท์" }, "tight": { ipa: "/taɪt/", read: "ไทท์" },
+      "glue": { ipa: "/ɡluː/", read: "กลู" }, "true": { ipa: "/truː/", read: "ทรู" },
+      "clue": { ipa: "/kluː/", read: "คลู" }, "new": { ipa: "/njuː/", read: "นิว" },
+      "few": { ipa: "/fjuː/", read: "ฟิว" }, "chew": { ipa: "/tʃuː/", read: "ชู" },
+      "flew": { ipa: "/fluː/", read: "ฟลู" }, "drew": { ipa: "/druː/", read: "ดรู" },
+      "grew": { ipa: "/ɡruː/", read: "กรู" }, "stew": { ipa: "/stjuː/", read: "สทิว" },
+      "screw": { ipa: "/skruː/", read: "สครู" },
+      "baby": { ipa: "/ˈbeɪ.bi/", read: "เบ-บี" }, "happy": { ipa: "/ˈhæp.i/", read: "แฮพ-พี" },
+      "puppy": { ipa: "/ˈpʌp.i/", read: "พัพ-พี" }, "bunny": { ipa: "/ˈbʌn.i/", read: "บัน-นี" },
+      "sunny": { ipa: "/ˈsʌn.i/", read: "ซัน-นี" }, "candy": { ipa: "/ˈkæn.di/", read: "แคน-ดี" },
+      "funny": { ipa: "/ˈfʌn.i/", read: "ฟัน-นี" }, "party": { ipa: "/ˈpɑːr.ti/", read: "พาร์-ที" },
+      "fly": { ipa: "/flaɪ/", read: "ฟลาย" }, "sky": { ipa: "/skaɪ/", read: "สกาย" },
+      "cry": { ipa: "/kraɪ/", read: "คราย" }, "try": { ipa: "/traɪ/", read: "ทราย" },
+      "play": { ipa: "/pleɪ/", read: "เพลย์" }, "day": { ipa: "/deɪ/", read: "เดย์" },
+      "snail": { ipa: "/sneɪl/", read: "สเนล" }, "tail": { ipa: "/teɪl/", read: "เทล" },
+      "sail": { ipa: "/seɪl/", read: "เซล" }, "paint": { ipa: "/peɪnt/", read: "เพ้นท์" },
+      "mail": { ipa: "/meɪl/", read: "เมล" }, "wait": { ipa: "/weɪt/", read: "เวท" },
+      "hay": { ipa: "/heɪ/", read: "เฮย์" }, "tray": { ipa: "/treɪ/", read: "เทรย์" },
+      "boat": { ipa: "/boʊt/", read: "โบ๊ท" }, "coat": { ipa: "/koʊt/", read: "โค้ท" },
+      "road": { ipa: "/roʊd/", read: "โรด" }, "soap": { ipa: "/soʊp/", read: "โซพ" },
+      "toad": { ipa: "/toʊd/", read: "โทด" }, "loaf": { ipa: "/loʊf/", read: "โลฟ" },
+      "float": { ipa: "/floʊt/", read: "โฟลท" }, "toast": { ipa: "/toʊst/", read: "โทสท์" },
+      "goal": { ipa: "/ɡoʊl/", read: "โกล" }, "foam": { ipa: "/foʊm/", read: "โฟม" },
+      "oak": { ipa: "/oʊk/", read: "โอ๊ค" },
+      "coin": { ipa: "/kɔɪn/", read: "คอยน์" }, "oil": { ipa: "/ɔɪl/", read: "ออยล์" },
+      "boy": { ipa: "/bɔɪ/", read: "บอย" }, "toy": { ipa: "/tɔɪ/", read: "ทอย" },
+      "boil": { ipa: "/bɔɪl/", read: "บอยล์" }, "soil": { ipa: "/sɔɪl/", read: "ซอยล์" },
+      "point": { ipa: "/pɔɪnt/", read: "พอยท์" }, "join": { ipa: "/dʒɔɪn/", read: "จอยน์" },
+      "foil": { ipa: "/fɔɪl/", read: "ฟอยล์" }, "joy": { ipa: "/dʒɔɪ/", read: "จอย" },
+      "soy": { ipa: "/sɔɪ/", read: "ซอย" }, "enjoy": { ipa: "/ɪnˈdʒɔɪ/", read: "เอ็น-จอย" },
+      "boot": { ipa: "/buːt/", read: "บูท" }, "food": { ipa: "/fuːd/", read: "ฟู้ด" },
+      "room": { ipa: "/ruːm/", read: "รูม" }, "broom": { ipa: "/bruːm/", read: "บรูม" },
+      "pool": { ipa: "/puːl/", read: "พูล" }, "cool": { ipa: "/kuːl/", read: "คูล" },
+      "school": { ipa: "/skuːl/", read: "สคูล" }, "tool": { ipa: "/tuːl/", read: "ทูล" },
+      "roof": { ipa: "/ruːf/", read: "รูฟ" },
+      "book": { ipa: "/bʊk/", read: "บุ๊ค" }, "look": { ipa: "/lʊk/", read: "ลุค" },
+      "cook": { ipa: "/kʊk/", read: "คุก" }, "hook": { ipa: "/hʊk/", read: "ฮุค" },
+      "foot": { ipa: "/fʊt/", read: "ฟุท" }, "wood": { ipa: "/wʊd/", read: "วูด" },
+      "good": { ipa: "/ɡʊd/", read: "กู๊ด" }, "hood": { ipa: "/hʊd/", read: "ฮูด" },
+      "stood": { ipa: "/stʊd/", read: "สทูด" }, "wool": { ipa: "/wʊl/", read: "วูล" },
+      "cookie": { ipa: "/ˈkʊk.i/", read: "คุก-กี" }, "brook": { ipa: "/brʊk/", read: "บรุค" },
+      "mouth": { ipa: "/maʊθ/", read: "เมาธ์" }, "round": { ipa: "/raʊnd/", read: "ราวด์" },
+      "sound": { ipa: "/saʊnd/", read: "ซาวด์" }, "out": { ipa: "/aʊt/", read: "เอาท์" },
+      "crown": { ipa: "/kraʊn/", read: "คราวน์" }, "flower": { ipa: "/ˈflaʊ.ər/", read: "ฟลาว-เออร์" },
+      "snow": { ipa: "/snoʊ/", read: "สโนว์" }, "grow": { ipa: "/ɡroʊ/", read: "โกรว์" },
+      "show": { ipa: "/ʃoʊ/", read: "โชว์" }, "slow": { ipa: "/sloʊ/", read: "สโลว์" },
+      "flow": { ipa: "/floʊ/", read: "โฟลว์" }, "glow": { ipa: "/ɡloʊ/", read: "โกลว์" },
+      "throw": { ipa: "/θroʊ/", read: "โธรว์" }, "window": { ipa: "/ˈwɪn.doʊ/", read: "วิน-โด" },
+      "pillow": { ipa: "/ˈpɪl.oʊ/", read: "พิล-โล" }, "rainbow": { ipa: "/ˈreɪn.boʊ/", read: "เรน-โบ" },
+      "sauce": { ipa: "/sɔːs/", read: "ซอส" }, "pause": { ipa: "/pɔːz/", read: "พอส" },
+      "cause": { ipa: "/kɔːz/", read: "คอส" }, "fault": { ipa: "/fɔːlt/", read: "ฟอลท์" },
+      "saw": { ipa: "/sɔː/", read: "ซอ" }, "paw": { ipa: "/pɔː/", read: "พอ" },
+      "draw": { ipa: "/drɔː/", read: "ดรอ" }, "straw": { ipa: "/strɔː/", read: "สทรอ" },
+      "claw": { ipa: "/klɔː/", read: "คลอ" }, "yawn": { ipa: "/jɔːn/", read: "ยอน" },
+      "dawn": { ipa: "/dɔːn/", read: "ดอน" }, "lawn": { ipa: "/lɔːn/", read: "ลอน" },
+      "bread": { ipa: "/bred/", read: "เบร็ด" }, "head": { ipa: "/hed/", read: "เฮ็ด" },
+      "dead": { ipa: "/ded/", read: "เด็ด" }, "thread": { ipa: "/θred/", read: "เธร็ด" },
+      "feather": { ipa: "/ˈfeð.ər/", read: "เฟ-เธอร์" }, "weather": { ipa: "/ˈweð.ər/", read: "เว-เธอร์" },
+      "leather": { ipa: "/ˈleð.ər/", read: "เล-เธอร์" }, "heavy": { ipa: "/ˈhev.i/", read: "เฮฟ-วี" },
+      "ready": { ipa: "/ˈred.i/", read: "เรด-ดี" }, "sweater": { ipa: "/ˈswet.ər/", read: "สเวท-เทอร์" },
+      "breakfast": { ipa: "/ˈbrek.fəst/", read: "เบรค-เฟิสท์" },
+      "farm": { ipa: "/fɑːrm/", read: "ฟาร์ม" }, "park": { ipa: "/pɑːrk/", read: "พาร์ค" },
+      "jar": { ipa: "/dʒɑːr/", read: "จาร์" }, "barn": { ipa: "/bɑːrn/", read: "บาร์น" },
+      "scarf": { ipa: "/skɑːrf/", read: "สการ์ฟ" }, "arm": { ipa: "/ɑːrm/", read: "อาร์ม" },
+      "card": { ipa: "/kɑːrd/", read: "การ์ด" }, "yard": { ipa: "/jɑːrd/", read: "ยาร์ด" },
+      "dark": { ipa: "/dɑːrk/", read: "ดาร์ค" },
+      "corn": { ipa: "/kɔːrn/", read: "คอร์น" }, "fork": { ipa: "/fɔːrk/", read: "ฟอร์ค" },
+      "storm": { ipa: "/stɔːrm/", read: "สตอร์ม" }, "horn": { ipa: "/hɔːrn/", read: "ฮอร์น" },
+      "born": { ipa: "/bɔːrn/", read: "บอร์น" }, "short": { ipa: "/ʃɔːrt/", read: "ชอร์ท" },
+      "fort": { ipa: "/fɔːrt/", read: "ฟอร์ท" }, "torch": { ipa: "/tɔːrtʃ/", read: "ทอร์ช" },
+      "stork": { ipa: "/stɔːrk/", read: "สตอร์ค" },
+      "more": { ipa: "/mɔːr/", read: "มอร์" }, "core": { ipa: "/kɔːr/", read: "คอร์" },
+      "store": { ipa: "/stɔːr/", read: "สทอร์" }, "shore": { ipa: "/ʃɔːr/", read: "ชอร์" },
+      "snore": { ipa: "/snɔːr/", read: "สนอร์" }, "score": { ipa: "/skɔːr/", read: "สกอร์" },
+      "floor": { ipa: "/flɔːr/", read: "ฟลอร์" }, "poor": { ipa: "/pʊər/", read: "พัวร์" },
+      "before": { ipa: "/bɪˈfɔːr/", read: "บิ-ฟอร์" }, "explore": { ipa: "/ɪkˈsplɔːr/", read: "เอ็กซ์-พลอร์" },
+      "ignore": { ipa: "/ɪɡˈnɔːr/", read: "อิก-นอร์" },
+      "bird": { ipa: "/bɜːrd/", read: "เบิร์ด" }, "turtle": { ipa: "/ˈtɜːr.təl/", read: "เทอร์-เทิล" },
+      "skirt": { ipa: "/skɜːrt/", read: "สเกิร์ท" }, "circle": { ipa: "/ˈsɜːr.kəl/", read: "เซอร์-เคิล" },
+      "nurse": { ipa: "/nɜːrs/", read: "เนิร์ส" }, "purse": { ipa: "/pɜːrs/", read: "เพิร์ส" },
+      "surf": { ipa: "/sɜːrf/", read: "เซิร์ฟ" }, "sister": { ipa: "/ˈsɪs.tər/", read: "ซิส-เทอร์" },
+      "air": { ipa: "/eər/", read: "แอร์" }, "hair": { ipa: "/heər/", read: "แฮร์" },
+      "pair": { ipa: "/peər/", read: "แพร์" }, "fair": { ipa: "/feər/", read: "แฟร์" },
+      "stair": { ipa: "/steər/", read: "สแตร์" }, "fairy": { ipa: "/ˈfeər.i/", read: "แฟ-รี" },
+      "repair": { ipa: "/rɪˈpeər/", read: "ริ-แพร์" }, "dairy": { ipa: "/ˈdeər.i/", read: "แด-รี" },
+      "airport": { ipa: "/ˈeər.pɔːrt/", read: "แอร์-พอร์ท" }, "armchair": { ipa: "/ˈɑːrm.tʃeər/", read: "อาร์ม-แชร์" },
+      "haircut": { ipa: "/ˈheər.kʌt/", read: "แฮร์-คัท" },
+      "care": { ipa: "/keər/", read: "แคร์" }, "share": { ipa: "/ʃeər/", read: "แชร์" },
+      "dare": { ipa: "/deər/", read: "แดร์" }, "rare": { ipa: "/reər/", read: "แรร์" },
+      "bare": { ipa: "/beər/", read: "แบร์" }, "square": { ipa: "/skweər/", read: "สแควร์" },
+      "stare": { ipa: "/steər/", read: "สแตร์" }, "scare": { ipa: "/skeər/", read: "สแคร์" },
+      "glare": { ipa: "/ɡleər/", read: "แกลร์" }, "spare": { ipa: "/speər/", read: "สแพร์" },
+      "hare": { ipa: "/heər/", read: "แฮร์" }, "mare": { ipa: "/meər/", read: "แมร์" },
+      "ear": { ipa: "/ɪər/", read: "เอียร์" }, "hear": { ipa: "/hɪər/", read: "เฮียร์" },
+      "near": { ipa: "/nɪər/", read: "เนียร์" }, "dear": { ipa: "/dɪər/", read: "เดียร์" },
+      "fear": { ipa: "/fɪər/", read: "เฟียร์" }, "tear": { ipa: "/tɪər/", read: "เทียร์" },
+      "year": { ipa: "/jɪər/", read: "เยียร์" }, "clear": { ipa: "/klɪər/", read: "เคลียร์" },
+      "gear": { ipa: "/ɡɪər/", read: "เกียร์" }, "beard": { ipa: "/bɪərd/", read: "เบียร์ด" },
+      "spear": { ipa: "/spɪər/", read: "สเปียร์" }, "appear": { ipa: "/əˈpɪər/", read: "อะ-เพียร์" },
+      "action": { ipa: "/ˈæk.ʃən/", read: "แอ็ค-เชิน" }, "station": { ipa: "/ˈsteɪ.ʃən/", read: "สเท-เชิน" },
+      "nation": { ipa: "/ˈneɪ.ʃən/", read: "เน-เชิน" }, "lotion": { ipa: "/ˈloʊ.ʃən/", read: "โล-เชิน" },
+      "potion": { ipa: "/ˈpoʊ.ʃən/", read: "โพ-เชิน" }, "motion": { ipa: "/ˈmoʊ.ʃən/", read: "โม-เชิน" },
+      "option": { ipa: "/ˈɒp.ʃən/", read: "อ็อพ-เชิน" }, "mansion": { ipa: "/ˈmæn.ʃən/", read: "แมน-เชิน" },
+      "mission": { ipa: "/ˈmɪʃ.ən/", read: "มิช-เชิน" }, "session": { ipa: "/ˈseʃ.ən/", read: "เซช-เชิน" },
+      "vision": { ipa: "/ˈvɪʒ.ən/", read: "วิ-เชิน" },
+      "knee": { ipa: "/niː/", read: "นี" }, "knife": { ipa: "/naɪf/", read: "ไนฟ์" },
+      "knock": { ipa: "/nɒk/", read: "น็อค" }, "know": { ipa: "/noʊ/", read: "โนว์" },
+      "knit": { ipa: "/nɪt/", read: "นิท" }, "write": { ipa: "/raɪt/", read: "ไรท์" },
+      "wrist": { ipa: "/rɪst/", read: "ริสท์" }, "wrong": { ipa: "/rɒŋ/", read: "รอง" },
+      "wreck": { ipa: "/rek/", read: "เร็ค" }
+    };
+
+    function getWordSpellGuide(soundObj, wordObj) {
+      const m = soundObj.phonetic.match(/\(([^)]+)\)/);
+      const thaiSound = m ? m[1] : "";
+      if (soundObj.soundCue) {
+        return `${soundObj.sound} ${thaiSound} • ${wordObj.word}`;
+      }
+      return `${wordObj.highlight} (${thaiSound}) • ${wordObj.word}`;
+    }
+
+    const STORAGE_KEY = "phonics_fun_history_v1";
+    const PASS_THRESHOLD = 75;
+    const SPEECH_SPEEDS = [
+      { label: "🐢 ช้า", rate: 0.6 },
+      { label: "🙂 ปกติ", rate: 0.85 },
+      { label: "🐇 เร็ว", rate: 1.1 }
+    ];
+
+    const state = {
+      activeTab: "learn",
+      selectedLevelId: 1,
+      selectedSoundIdx: 0,
+      speakingWord: null,
+      speechRate: 0.85,
+      history: [],
+      confirmClearHistory: false,
+      test: {
+        levelId: 1,
+        soundIdx: 0,
+        wordIdx: 0,
+        results: [],
+        listening: false,
+        feedback: null,
+        finished: false,
+        micUnavailable: false
+      }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) state.history = parsed;
+      }
+    } catch (e) {}
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history));
+      } catch (e) {}
+    }
+
+    let cachedNativeVoice = null;
+    function getNativeEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return cachedNativeVoice;
+      const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (!enVoices.length) return null;
+
+      const scoreVoice = (v) => {
+        let score = 0;
+        const lang = (v.lang || "").toLowerCase();
+        const name = (v.name || "").toLowerCase();
+        if (lang === "en-us" || lang === "en_us") score += 40;
+        else if (lang.startsWith("en-")) score += 20;
+        if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 50;
+        if (name.includes("google us english")) score += 45;
+        if (name.includes("samantha") || name.includes("alex") || name.includes("aria") || name.includes("jenny") || name.includes("guy")) score += 35;
+        if (name.includes("enhanced") || name.includes("premium") || name.includes("siri")) score += 30;
+        if (v.localService) score += 5;
+        return score;
+      };
+
+      enVoices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      cachedNativeVoice = enVoices[0];
+      return cachedNativeVoice;
+    }
+
+    if ("speechSynthesis" in window) {
+      getNativeEnglishVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => {
+          cachedNativeVoice = null;
+          getNativeEnglishVoice();
+        };
+      }
+    }
+
+    function speakText(text, onEnd) {
+      if (!("speechSynthesis" in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const nativeVoice = getNativeEnglishVoice();
+      if (nativeVoice) {
+        utter.voice = nativeVoice;
+        utter.lang = nativeVoice.lang;
+      } else {
+        utter.lang = "en-US";
+      }
+      utter.rate = state.speechRate;
+      utter.pitch = 1.0;
+      utter.onend = () => { if (onEnd) onEnd(); };
+      utter.onerror = () => { if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getLevel(id) {
+      return LEVELS.find(l => l.id === Number(id)) || LEVELS[0];
+    }
+
+    function highlightWord(word, target) {
+      if (!target) return word;
+      const idx = word.toLowerCase().indexOf(target.toLowerCase());
+      if (idx === -1) return word;
+      const before = word.slice(0, idx);
+      const match = word.slice(idx, idx + target.length);
+      const after = word.slice(idx + target.length);
+      return `${before}<span class="word-highlight">${match}</span>${after}`;
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.getElementById("view-learn").classList.toggle("hidden", tab !== "learn");
+      document.getElementById("view-test").classList.toggle("hidden", tab !== "test");
+      document.getElementById("view-history").classList.toggle("hidden", tab !== "history");
+
+      if (tab === "test") renderTestView();
+      if (tab === "history") renderHistoryView();
+    }
+
+    function renderLearnView() {
+      const lvl = getLevel(state.selectedLevelId);
+      document.documentElement.style.setProperty("--lvl-color", lvl.color);
+      document.documentElement.style.setProperty("--lvl-dark", lvl.dark);
+      document.documentElement.style.setProperty("--lvl-bg", lvl.bg);
+
+      document.getElementById("levels-grid").innerHTML = LEVELS.map(l => `
+        <button type="button"
+          class="level-card ${l.id === lvl.id ? "active" : ""}"
+          style="--lvl-color:${l.color};--lvl-dark:${l.dark};--lvl-bg:${l.bg};"
+          onclick="selectLevel(${l.id})">
+          <span class="level-badge">Level ${l.id}</span>
+          <span class="level-emoji" aria-hidden="true">${l.emoji}</span>
+          <span class="level-name">${l.name}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("sounds-strip").innerHTML = lvl.sounds.map((s, idx) => `
+        <button type="button"
+          class="sound-pill ${idx === state.selectedSoundIdx ? "active" : ""}"
+          onclick="selectSound(${idx})">
+          ${s.sound}
+        </button>
+      `).join("");
+
+      const activeSound = lvl.sounds[state.selectedSoundIdx] || lvl.sounds[0];
+
+      const speedButtonsHtml = SPEECH_SPEEDS.map(sp => `
+        <button type="button"
+          class="speed-btn ${state.speechRate === sp.rate ? "active" : ""}"
+          onclick="setSpeechRate(${sp.rate})"
+          aria-pressed="${state.speechRate === sp.rate}">
+          ${sp.label}
+        </button>
+      `).join("");
+
+      document.getElementById("sound-hero").innerHTML = `
+        <div class="sound-hero-left">
+          <button type="button" class="sound-big-box" onclick="speakSoundLesson()" title="ฟังเสียง">
+            ${activeSound.sound}
+          </button>
+          <div class="sound-info">
+            <h2>เสียง ${activeSound.sound} (${activeSound.phonetic})</h2>
+            <p>💡 ${activeSound.tip}</p>
+            <div class="speed-control">
+              <span class="speed-label">ความเร็วเสียง:</span>
+              <div class="speed-pills" role="group" aria-label="ปรับความเร็วในการออกเสียง">
+                ${speedButtonsHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sound-actions">
+          <button type="button" class="btn btn-primary" onclick="speakSoundLesson()">
+            🔊 ฟังเสียงตัวอย่าง
+          </button>
+          <button type="button" class="btn btn-warning" onclick="startTestFromLesson()">
+            🎤 ทดสอบออกเสียงบทนี้
+          </button>
+        </div>
+      `;
+
+      document.getElementById("words-grid").innerHTML = activeSound.words.map(w => {
+        const ph = WORD_PHONICS[w.word] || { ipa: "", read: "" };
+        const spellGuide = getWordSpellGuide(activeSound, w);
+        return `
+        <div class="word-card ${state.speakingWord === w.word ? "speaking" : ""}"
+          role="button" tabindex="0"
+          onclick="playWord('${w.word}')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playWord('${w.word}');}">
+          <div class="word-emoji" aria-hidden="true">${w.emoji}</div>
+          <div class="word-text">${highlightWord(w.word, w.highlight)}</div>
+          <div class="word-spell">${spellGuide}</div>
+          ${ph.ipa ? `<div class="word-ipa">${ph.ipa} • ${ph.read}</div>` : ""}
+          <div class="word-meaning">${w.meaning}</div>
+          <span class="speak-chip">🔊 แตะเพื่อฟัง</span>
+        </div>
+      `;
+      }).join("");
+    }
+
+    window.selectLevel = function(id) {
+      state.selectedLevelId = id;
+      state.selectedSoundIdx = 0;
+      renderLearnView();
+    };
+
+    window.selectSound = function(idx) {
+      state.selectedSoundIdx = idx;
+      renderLearnView();
+      speakSoundLesson();
+    };
+
+    window.setSpeechRate = function(rate) {
+      state.speechRate = rate;
+      renderLearnView();
+    };
+
+    function speakSequence(items, idx = 0, onDone) {
+      if (!("speechSynthesis" in window) || idx >= items.length) {
+        if (onDone) onDone();
+        return;
+      }
+      if (idx === 0) window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(items[idx]);
+      const nativeVoice = getNativeEnglishVoice();
+      if (nativeVoice) {
+        utter.voice = nativeVoice;
+        utter.lang = nativeVoice.lang;
+      } else {
+        utter.lang = "en-US";
+      }
+      utter.rate = state.speechRate;
+      utter.pitch = 1.0;
+      const gap = state.speechRate <= 0.6 ? 320 : 220;
+      utter.onend = () => {
+        if (idx + 1 < items.length) {
+          setTimeout(() => speakSequence(items, idx + 1, onDone), gap);
+        } else if (onDone) {
+          onDone();
+        }
+      };
+      utter.onerror = () => { if (onDone) onDone(); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    window.speakSoundLesson = function() {
+      const lvl = getLevel(state.selectedLevelId);
+      const s = lvl.sounds[state.selectedSoundIdx];
+      const firstWord = s.words[0].word;
+      if (s.soundCue) {
+        speakSequence([s.soundCue, firstWord]);
+      } else {
+        speakText(firstWord);
+      }
+    };
+
+    window.playWord = function(word) {
+      state.speakingWord = word;
+      renderLearnView();
+      const lvl = getLevel(state.selectedLevelId);
+      const s = lvl.sounds[state.selectedSoundIdx];
+      const done = () => {
+        state.speakingWord = null;
+        renderLearnView();
+      };
+      if (s && s.soundCue) {
+        speakSequence([s.soundCue, word], 0, done);
+      } else {
+        speakText(word, done);
+      }
+    };
+
+    window.startTestFromLesson = function() {
+      state.test.levelId = state.selectedLevelId;
+      state.test.soundIdx = state.selectedSoundIdx;
+      resetQuiz();
+      switchTab("test");
+    };
+
+    function resetQuiz() {
+      state.test.wordIdx = 0;
+      state.test.results = [];
+      state.test.listening = false;
+      state.test.feedback = null;
+      state.test.finished = false;
+    }
+
+    function populateTestSelectors() {
+      const lvlSelect = document.getElementById("test-level-select");
+      lvlSelect.innerHTML = LEVELS.map(l =>
+        `<option value="${l.id}" ${l.id === state.test.levelId ? "selected" : ""}>Level ${l.id}: ${l.name}</option>`
+      ).join("");
+
+      const lvl = getLevel(state.test.levelId);
+      const soundSelect = document.getElementById("test-sound-select");
+      soundSelect.innerHTML = lvl.sounds.map((s, idx) =>
+        `<option value="${idx}" ${idx === state.test.soundIdx ? "selected" : ""}>เสียง "${s.sound}" (${s.phonetic})</option>`
+      ).join("");
+    }
+
+    document.getElementById("test-level-select").addEventListener("change", (e) => {
+      state.test.levelId = Number(e.target.value);
+      state.test.soundIdx = 0;
+      resetQuiz();
+      renderTestView();
+    });
+
+    document.getElementById("test-sound-select").addEventListener("change", (e) => {
+      state.test.soundIdx = Number(e.target.value);
+      resetQuiz();
+      renderTestView();
+    });
+
+    function renderTestView() {
+      populateTestSelectors();
+      const lvl = getLevel(state.test.levelId);
+      const soundObj = lvl.sounds[state.test.soundIdx] || lvl.sounds[0];
+      const words = soundObj.words;
+      const container = document.getElementById("quiz-container");
+
+      if (state.test.finished) {
+        const correctCount = state.test.results.filter(r => r.passed).length;
+        const pct = Math.round((correctCount / words.length) * 100);
+        const isPass = pct >= PASS_THRESHOLD;
+        const stars = pct === 100 ? "⭐⭐⭐" : isPass ? "⭐⭐" : "⭐";
+
+        container.innerHTML = `
+          <div class="result-card">
+            <div class="result-stars" aria-hidden="true">${stars}</div>
+            <div class="result-score">${pct}% (${correctCount}/${words.length})</div>
+            <div class="status-badge ${isPass ? "badge-pass" : "badge-fail"}">
+              ${isPass ? "🎉 ยอดเยี่ยม! ผ่านเกณฑ์แล้ว" : "💪 พยายามอีกนิด ลองใหม่อีกครั้งนะ"}
+            </div>
+            <p style="color:var(--muted);font-weight:600;margin:0 0 18px 0;">
+              เกณฑ์ผ่าน: ${PASS_THRESHOLD}% ขึ้นไป • บันทึกลงประวัติการทดสอบเรียบร้อยแล้ว
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+              <button type="button" class="btn btn-primary" onclick="retryQuiz()">🔄 ทดสอบอีกครั้ง</button>
+              <button type="button" class="btn btn-success" onclick="switchTab('history')">🏆 ดูประวัติคะแนน</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const currentWord = words[state.test.wordIdx];
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const hasSpeechApi = Boolean(SpeechRec) && !state.test.micUnavailable;
+
+      const dotsHtml = words.map((w, i) => {
+        let cls = "";
+        if (i < state.test.results.length) {
+          cls = state.test.results[i].passed ? "done-pass" : "done-miss";
+        } else if (i === state.test.wordIdx) {
+          cls = "current";
+        }
+        return `<span class="progress-dot ${cls}"></span>`;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (state.test.feedback) {
+        const fbCls = state.test.feedback.type === "pass"
+          ? "feedback-pass"
+          : state.test.feedback.type === "miss"
+          ? "feedback-miss"
+          : "feedback-info";
+        feedbackHtml = `<div class="feedback-banner ${fbCls}">${state.test.feedback.text}</div>`;
+      }
+
+      container.innerHTML = `
+        <div class="quiz-stage">
+          <div class="quiz-progress" aria-label="ความคืบหน้าข้อ ${state.test.wordIdx + 1} จาก ${words.length}">
+            ${dotsHtml}
+          </div>
+          <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;">
+            คำที่ ${state.test.wordIdx + 1} จาก ${words.length}
+          </div>
+          <div class="quiz-emoji" aria-hidden="true">${currentWord.emoji}</div>
+          <h3 class="quiz-word">${highlightWord(currentWord.word, currentWord.highlight)}</h3>
+          <div class="quiz-meaning">${currentWord.meaning}</div>
+
+          <div style="margin-bottom:14px;">
+            <button type="button" class="btn btn-ghost" onclick="speakText('${currentWord.word}')">
+              🔊 ฟังตัวอย่างเสียง
+            </button>
+          </div>
+
+          ${hasSpeechApi ? `
+            <div>
+              <button type="button"
+                class="mic-btn ${state.test.listening ? "listening" : ""}"
+                onclick="startListening()"
+                aria-label="กดเพื่อพูดออกเสียง">
+                ${state.test.listening ? "🎙️" : "🎤"}
+              </button>
+              <div style="font-size:14px;font-weight:700;color:var(--muted);">
+                ${state.test.listening ? "กำลังฟัง... พูดคำศัพท์ได้เลย!" : "แตะปุ่มไมโครโฟน แล้วออกเสียงคำนี้"}
+              </div>
+            </div>
+          ` : `
+            <div class="feedback-banner feedback-info">
+              ⚠️ เบราว์เซอร์หรือหน้าต่างนี้ไม่รองรับไมโครโฟนอัตโนมัติ — ใช้โหมดฝึกออกเสียงด้วยตัวเองด้านล่างได้เลยครับ
+            </div>
+          `}
+
+          ${feedbackHtml}
+
+          <div class="fallback-controls">
+            <button type="button" class="btn btn-success" onclick="recordManualResult(true)">
+              ✅ ออกเสียงได้ถูกต้อง
+            </button>
+            <button type="button" class="btn btn-danger" onclick="recordManualResult(false)">
+              ❌ ยังไม่คล่อง / ข้าม
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.retryQuiz = function() {
+      resetQuiz();
+      renderTestView();
+    };
+
+    window.startListening = function() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        state.test.micUnavailable = true;
+        renderTestView();
+        return;
+      }
+
+      if (state.test.listening) return;
+
+      const lvl = getLevel(state.test.levelId);
+      const soundObj = lvl.sounds[state.test.soundIdx];
+      const targetWord = soundObj.words[state.test.wordIdx].word.toLowerCase();
+
+      try {
+        const recognition = new SpeechRec();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 5;
+
+        state.test.listening = true;
+        state.test.feedback = null;
+        renderTestView();
+
+        recognition.onresult = (event) => {
+          state.test.listening = false;
+          const clean = s => s.trim().toLowerCase().replace(/[.,!?'"-]/g, "");
+          const alternatives = Array.from(event.results[0]).map(r => clean(r.transcript));
+          const targetClean = clean(targetWord);
+          const matched = alternatives.some(t => t === targetClean || t.includes(targetClean));
+          const heard = alternatives[0] || "";
+
+          if (matched) {
+            state.test.feedback = {
+              type: "pass",
+              text: `🎉 เก่งมาก! ระบบได้ยินคำว่า "${heard}" ถูกต้อง!`
+            };
+            renderTestView();
+            setTimeout(() => advanceQuiz(true, heard), 1100);
+          } else {
+            state.test.feedback = {
+              type: "miss",
+              text: `ระบบได้ยิน "${heard}" — ลองพูด "${targetWord}" อีกครั้ง หรือกดปุ่มด้านล่าง`
+            };
+            renderTestView();
+          }
+        };
+
+        recognition.onerror = (err) => {
+          state.test.listening = false;
+          if (err.error === "not-allowed" || err.error === "service-not-allowed") {
+            state.test.micUnavailable = true;
+          } else {
+            state.test.feedback = {
+              type: "info",
+              text: "ไม่ได้ยินเสียง ลองพูดใหม่อีกครั้ง หรือใช้ปุ่มประเมินด้านล่าง"
+            };
+          }
+          renderTestView();
+        };
+
+        recognition.onend = () => {
+          if (state.test.listening) {
+            state.test.listening = false;
+            renderTestView();
+          }
+        };
+
+        recognition.start();
+      } catch (e) {
+        state.test.listening = false;
+        state.test.micUnavailable = true;
+        renderTestView();
+      }
+    };
+
+    window.recordManualResult = function(passed) {
+      advanceQuiz(passed, passed ? "ประเมินตนเอง: ผ่าน" : "ประเมินตนเอง: ข้าม");
+    };
+
+    function advanceQuiz(passed, transcript) {
+      const lvl = getLevel(state.test.levelId);
+      const soundObj = lvl.sounds[state.test.soundIdx];
+      const words = soundObj.words;
+      const currentWord = words[state.test.wordIdx].word;
+
+      state.test.results.push({ word: currentWord, passed, transcript });
+      state.test.feedback = null;
+
+      if (state.test.wordIdx + 1 < words.length) {
+        state.test.wordIdx += 1;
+      } else {
+        state.test.finished = true;
+        const correctCount = state.test.results.filter(r => r.passed).length;
+        const pct = Math.round((correctCount / words.length) * 100);
+        const isPass = pct >= PASS_THRESHOLD;
+
+        state.history.unshift({
+          id: Date.now(),
+          date: new Date().toLocaleString("th-TH", {
+            dateStyle: "medium",
+            timeStyle: "short"
+          }),
+          levelId: lvl.id,
+          levelName: lvl.name,
+          color: lvl.color,
+          sound: soundObj.sound,
+          score: pct,
+          correct: correctCount,
+          total: words.length,
+          passed: isPass
+        });
+        saveHistory();
+      }
+      renderTestView();
+    }
+
+    function renderHistoryView() {
+      const clearWrap = document.getElementById("clear-history-wrap");
+      const listEl = document.getElementById("history-list");
+
+      if (state.history.length === 0) {
+        clearWrap.innerHTML = "";
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div class="emoji" aria-hidden="true">🌟</div>
+            <h3 style="margin:0 0 6px 0;color:var(--ink);">ยังไม่มีประวัติการทดสอบ</h3>
+            <p style="margin:0 0 16px 0;font-weight:600;">
+              ไปที่เมนู "ทดสอบออกเสียง" เพื่อสะสมคะแนนและเหรียญดาวกันเลย!
+            </p>
+            <button type="button" class="btn btn-primary" onclick="switchTab('test')">
+              🎤 เริ่มทดสอบเลย
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.confirmClearHistory) {
+        clearWrap.innerHTML = `
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:13px;font-weight:700;color:var(--danger);">ลบทั้งหมด?</span>
+            <button type="button" class="btn btn-danger" style="min-height:38px;padding:6px 12px;font-size:13px;" onclick="confirmClearHistory(true)">ยืนยัน</button>
+            <button type="button" class="btn btn-ghost" style="min-height:38px;padding:6px 12px;font-size:13px;" onclick="confirmClearHistory(false)">ยกเลิก</button>
+          </div>
+        `;
+      } else {
+        clearWrap.innerHTML = `
+          <button type="button" class="btn btn-ghost" style="min-height:40px;padding:8px 14px;font-size:13px;" onclick="askClearHistory()">
+            🗑️ ล้างประวัติ
+          </button>
+        `;
+      }
+
+      listEl.innerHTML = `<div class="history-list">` + state.history.map(item => `
+        <div class="history-item">
+          <div class="history-left">
+            <div class="history-sound" style="background:${item.color};">${item.sound}</div>
+            <div>
+              <div class="history-title">Level ${item.levelId}: ${item.levelName} • เสียง "${item.sound}"</div>
+              <div class="history-meta">🕒 ${item.date}</div>
+            </div>
+          </div>
+          <div class="history-right">
+            <span class="history-score">${item.score}% (${item.correct}/${item.total})</span>
+            <span class="status-badge ${item.passed ? "badge-pass" : "badge-fail"}" style="margin:0;font-size:13px;padding:4px 12px;">
+              ${item.passed ? "ผ่าน ✓" : "ลองใหม่"}
+            </span>
+          </div>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    window.askClearHistory = function() {
+      state.confirmClearHistory = true;
+      renderHistoryView();
+    };
+
+    window.confirmClearHistory = function(yes) {
+      state.confirmClearHistory = false;
+      if (yes) {
+        state.history = [];
+        saveHistory();
+      }
+      renderHistoryView();
+    };
+
+    renderLearnView();
+  </script>
+</body>
+</html>
