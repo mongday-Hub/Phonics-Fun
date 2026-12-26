@@ -1,5 +1,5 @@
-const CACHE_NAME = 'phonics-fun-v2';
-const ASSETS_TO_CACHE = [
+const CACHE_NAME = 'phonics-fun-offline-v3';
+const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -7,11 +7,11 @@ const ASSETS_TO_CACHE = [
   './icons/icon-512.png'
 ];
 
-// ติดตั้ง Service Worker และบันทึกไฟล์แคช
+// ติดตั้ง Service Worker และ Pre-cache ไฟล์แกนหลัก
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      return cache.addAll(PRECACHE_ASSETS);
     })
   );
   self.skipWaiting();
@@ -33,11 +33,36 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// ดึงข้อมูลจากแคชก่อน หากไม่มีจึงดึงจากเครือข่าย
+// ดักจับ Request: ดึงจากแคชก่อนเสมอ หากไม่มีให้ดึงจากเน็ตแล้วเก็บลงแคช (รวมถึง Google Fonts)
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request);
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+
+      return fetch(event.request).then((networkResponse) => {
+        // บันทึกไฟล์ภายนอกที่จำเป็น เช่น ฟอนต์ ลงในแคชอัตโนมัติ
+        if (
+          networkResponse &&
+          networkResponse.status === 200 &&
+          (event.request.url.includes('fonts.googleapis.com') ||
+           event.request.url.includes('fonts.gstatic.com'))
+        ) {
+          const responseToCache = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseToCache);
+          });
+        }
+        return networkResponse;
+      }).catch(() => {
+        // หากไม่มีเน็ตและหาไฟล์ไม่พบ ให้ส่ง index.html กลับมา
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+      });
     })
   );
 });
