@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phonics-fun-offline-v8';
+const CACHE_NAME = 'phonics-fun-offline-v9';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
